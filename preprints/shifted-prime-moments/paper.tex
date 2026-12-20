@@ -1,0 +1,2307 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[svgnames]{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,
+urlcolor=MidnightBlue,pdftitle={Moments of shifted Prime-divisor Function}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title[Moments of shifted Prime-divisor Function]{Moments of the shifted prime-divisor functions over Shifted Primes}
+\author{Yuchen Fan}
+\address{Courant Institute of Mathematical Sciences, New York University,
+New York, USA}
+\email{yf2085@cims.nyu.edu}
+\date{}
+\subjclass[2020]{Primary 11N37, 11N36. Secondary 11N64, 11K65}
+\keywords{Shifted primes, divisor function, real moments, sieve methods, random divisors}
+\begin{document}
+\begin{abstract}
+Let $\omega_a^*(n)$ count the positive divisors $d$ of $n$ for which
+$d+a$ is prime. We study the positive real moments of $\omega_a^*(r-b)$
+as $r$ runs over the primes. For fixed nonzero shifts with $a$ even or
+$b$ odd, the moments of order $0<s<1$ converge to finite positive
+limits. At $s=1$ the mean grows as a constant times $\log\log X$.
+For $s>1$, using Theorem~12 of Hughes on primes with a prescribed
+family of factors in a shift, we obtain an asymptotic with main term
+$C_s(a,b)(\log X)^{2^s-s-1}$. We express $C_s(a,b)$ as the product
+of local densities and a moment of a random partition. At integral
+orders the latter factor reduces to an integral over a simplex.
+The proof for real orders uses a mean-square comparison after weighting
+the integers by $\tau(n)^s$. For integral orders we also show
+precisely when a coprimality condition is needed in the corresponding
+sum of reciprocal totients.
+\end{abstract}
+\maketitle
+
+
+\section{Introduction}
+
+For a nonzero integer $a$, let
+\[
+ \omega_a^*(n)=\sum_{\substack{d\mid n\\d+a\in\PP}}1
+ \qquad(n\ge1),
+\]
+where $\PP$ denotes the set of positive primes and divisors are
+positive. We are concerned with the moments
+\[
+ M_s(X;a,b)=\frac{1}{\pi(X)}
+       \sum_{\substack{b<r\le X\\r\in\PP}}\omega_a^*(r-b)^s
+       \qquad(s>0).
+\]
+Throughout the paper $a,b$ are fixed nonzero integers. We assume that
+$a$ is even or $b$ is odd. Indeed, if $a$ is odd and $b$ is even, then
+for odd $r$ the only possible divisor is $d=2-a$, provided it is positive.
+
+The function $\omega_1^*$ on the natural numbers was studied, among
+others, by Fan and Pomerance \cite{FP}. Gabdullin \cite{Gab} obtained
+the order of magnitude of all its integral moments of order at least
+two, namely
+\[
+       \frac1X\sum_{n\le X}\omega_1^*(n)^k
+                  \asymp_k(\log X)^{2^k-k-1}\qquad(k\ge2).
+\]
+Here $k$ is an integer. Over shifted primes, Fan \cite[Theorems~2.2 and~2.4]{Fan}
+evaluated the first moment and showed that $M_2(X;a,b)\asymp\log X$.
+After Theorem~2.4, Fan \cite[p.~24]{Fan} conjectured a leading asymptotic
+of order $(\log X)^{2^k-k-1}$ for the $k$th moment, $k\ge2$. Our
+object is to determine the leading term for every fixed real order.
+The power $2^s-s-1$ is negative for $0<s<1$. In that range
+a fixed divisor already gives a positive contribution to the
+limiting moment, and a different main term is needed.
+
+We give the constants first. Let $U$ be a uniformly distributed
+element of the profinite group $\widehat{\mathbb Z}^{\,\times}$.
+Equivalently, its residues are compatible under reduction and its
+residue modulo each positive integer $m$ is uniform on the reduced
+residue classes. Put
+\begin{equation}\label{eq:W}
+ W_{a,b}=\one_{a=b}+
+     \sum_{\substack{d\ge1\\d+a\in\PP}}\one_{U\equiv b\pmod d}.
+\end{equation}
+The term outside the sum accounts for the moving divisor $r-b$ itself.
+
+For $s>0$, write $Q=2^s$ and
+$\rho_c(p)=1-\one_{p\nmid c}/(p-1)$. For $s\ge1$ define
+\begin{equation}\label{eq:singular}
+ \mathfrak S_s(a,b)=\prod_p
+ \left(1-\frac1p\right)^{Q-s-1}
+ \left\{\rho_b(p)\rho_a(p)^s
+    +\one_{p\nmid b}\sum_{e\ge1}
+       \frac{(\rho_a(p)+e\one_{p\nmid a})^s}{p^e}\right\}.
+\end{equation}
+Here and below a product indexed by $p$ runs over the primes.
+For $p\nmid ab$ the expression in braces is
+$1+(Q-s-1)/p+O_s(p^{-2})$. Thus the product converges absolutely.
+Every factor is positive, as is seen at $p=2$ by the parity assumption.
+
+For $s>1$ let $U_1,U_2,\ldots$ be independent random variables with
+density $Q(1-u)^{Q-1}$ on $(0,1)$. Set
+\[
+ P_j=U_j\prod_{i<j}(1-U_i),\qquad
+ Z=\sum_{j\ge1}B_jP_j,
+\]
+where the $B_j$ are independent fair Bernoulli variables, independent
+of $P=(P_j)_{j\ge1}$. The order of the two expectations in
+\begin{equation}\label{eq:I}
+ \mathfrak I_s=\frac{1}{\Gamma(Q)}
+    \EE\left[\left(\EE[Z^{-1}\mid P]\right)^s\right]
+\end{equation}
+is important. The inner expectation averages over the choice of a
+divisor of a given integer. The outer one averages over the integers.
+The same partition $P$ is retained when several divisors are chosen.
+
+\begin{theorem}\label{thm:main}
+Let $a,b\ne0$ be fixed integers, with $2\mid a$ or $2\nmid b$.
+The variable $W_{a,b}$ is finite almost surely. For every fixed real
+$s>0$, as $X\to\infty$,
+\begin{equation}\label{eq:main}
+ M_s(X;a,b)\sim
+ \begin{cases}
+   \EE[W_{a,b}^{\,s}],&0<s<1,\\
+   \mathfrak S_1(a,b)\log\log X,&s=1,\\
+   \mathfrak I_s\mathfrak S_s(a,b)(\log X)^{2^s-s-1},&s>1 .
+ \end{cases}
+\end{equation}
+All the constants in \eqref{eq:main} are finite and strictly positive.
+\end{theorem}
+
+The assertion for $s=1$ is Fan's theorem. The argument for $s>1$
+uses the prime comparison in Hughes \cite[Theorem~12]{Hughes}.
+We state the precise input in Section~\ref{sec:transfer}. This is a
+recent preprint and the result for $s>1$ depends on that theorem.
+The argument for $0<s<1$ is independent of it.
+
+For an integer $k\ge2$ the factor in \eqref{eq:I} has the form
+\begin{equation}\label{eq:integerI}
+ \mathfrak I_k=
+ \int_{\substack{t_S\ge0\ (S\ne\varnothing)\\
+                  \sum_{S\ne\varnothing}t_S\le1}}
+       \prod_{i=1}^k\frac{1}{\sum_{S\ni i}t_S}
+       \prod_{S\ne\varnothing}dt_S ,
+\end{equation}
+where $S$ ranges over subsets of $\{1,\ldots,k\}$.
+In particular $\mathfrak I_2=\zeta(2)$, and the second-moment
+constant is
+\begin{equation}\label{eq:C2}
+ \frac{\pi^2}{6}
+ \prod_{p\nmid ab}\left(1+\frac4{p(p-1)}\right)
+ \prod_{p\mid a}\left(1-\frac1p\right)
+ \prod_{\substack{p\mid b\\p\nmid a}}\frac{(p-2)^2}{p(p-1)} .
+\end{equation}
+We verify these evaluations in Section~\ref{sec:constants}. In particular the
+main term can depend on $b$. If two divisors $p-a,q-a$ of $r-b$
+are specified, the progression for $r$ has modulus
+$[p-a,q-a]$, their least common multiple. Its residue $b$ must be
+coprime to this modulus unless $r\mid b$. This qualification is
+relevant to the intermediate comparison with a sum of reciprocal
+totients in the display preceding Fan's general moment conjecture.
+We also obtain the following comparison, in which
+$[d_1,\ldots,d_k]$ denotes the least common multiple.
+
+\begin{theorem}\label{thm:lcm}
+Under the hypotheses of Theorem~\ref{thm:main}, let $k\ge2$ be an
+integer. Then
+\begin{equation}\label{eq:lcm}
+ \sum_{\substack{[d_1,\ldots,d_k]\le X\\
+           ([d_1,\ldots,d_k],b)=1\\d_i+a\in\PP\ (1\le i\le k)}}
+          \frac1{\varphi([d_1,\ldots,d_k])}
+       \sim M_k(X;a,b).
+\end{equation}
+The sum is over ordered tuples of positive integers, with repetitions
+allowed. The coprimality condition can be omitted without changing
+the leading term if and only if every prime factor of $b$ divides $a$.
+\end{theorem}
+
+\subsection*{Plan of the proof}
+For a real order $s>1$ we use the identity
+\[
+ \omega_a^*(n)^s=\frac{\tau(n)^s}{(\log X)^s}
+       \left(\frac{\log X}{\tau(n)}\omega_a^*(n)\right)^s
+       \qquad (X<n\le2X).
+\]
+Here $\tau(n)$ denotes the number of divisors of $n$. We shall
+weight the shifted primes by $\tau(n)^s$ and approximate the quantity
+in parentheses in mean square, first keeping only divisors larger
+than $X^\varepsilon$. This requires at most two primality conditions
+on divisors in addition to the primality of $n+b$. The distribution
+of an average over ordinary divisors can then be computed by taking
+arbitrarily many independent samples from the divisors of $n$.
+Upper bounds for integral moments with an auxiliary weight justify
+both the removal of the cutoff and passage to the real moment.
+In the range $0<s<1$ the same bounds show that the contribution of
+large proper divisors is negligible. For Theorem~\ref{thm:lcm}
+we retain the local density for $n+b$ in the divisor sum and use
+partial summation followed by a Tauberian argument.
+
+\subsection*{Notation}
+We write $L=\log X$, $\omega(n)=\sum_{p\mid n}1$ and
+$\vartheta(m)=\one_{m\in\PP}\log m$ for $m\ge2$, with
+$\vartheta(m)=0$ otherwise. The symbol $v_p(n)$ denotes the exponent
+of $p$ in $n$. We write $P^-(n)$ for the least prime factor of $n$, with
+$P^-(1)=\infty$, and $\Lambda$ for the von Mangoldt function.
+Implied constants may depend on the fixed shifts,
+moment orders and the fixed numbers of variables occurring in the argument.
+
+\section{A weighted upper bound sieve}\label{sec:sieve}
+
+For \(C\geq 0\) and \(n\geq 1\), write
+\[
+ R_C(n)=\prod_{p\mid n}\left(1+\frac Cp\right).
+\]
+We denote by \(n_W\) the largest divisor of \(n\) all of whose prime
+factors are at most \(W\), with \(n_\infty=n\). We shall need an
+estimate uniform both in \(W\) and in the integer already present in
+the argument of the divisor function.
+
+\begin{lemma}\label{lem:one}
+Let \(m\geq 0\) be an integer, \(\rho\in\mathbb R\), \(C\geq 0\), and
+\(H\geq 1\). Suppose that \(A_i,c_i\) are integers with \(A_i\geq 1\)
+and \(1\leq |c_i|\leq H\), and that
+\[
+ \Delta=\prod_{i=1}^m A_i c_i
+         \prod_{1\leq i<j\leq m}(A_i c_j-A_j c_i)\ne 0.
+\]
+An empty product is understood to be one. Let \(V\geq 1\),
+\(2\leq W\leq\infty\), \(M\) be a positive integer, and \(D\leq V^{1/8}\)
+be a positive squarefree integer. There is a constant \(C_1\geq 1\),
+depending only on \(m,\rho,C,H\), such that for every integer \(u\),
+\begin{align*}
+ &\sum_{\substack{V\leq v<2V,\ v\equiv u\pmod D\\
+                  A_i v+c_i\in\PP\ (1\leq i\leq m)}}
+ R_C(v)\left(\frac{\tau((Mv)_W)}{\tau(M_W)}\right)^\rho\\
+ &\hspace{15mm}\ll_{m,\rho,C,H}
+ \frac{V C_1^{\omega(D)}}{D(\log(2V))^m}
+ \bigl(\log(2\min(V,W))\bigr)^{2^\rho-1}
+ R_{C_1}(M|\Delta|).
+\end{align*}
+In particular, no coprimality condition on \(u,D\) is needed.
+\end{lemma}
+
+\begin{proof}
+Put \(z=2^\rho\), \(h=m+1\) and, locally in this proof,
+\(L=\log(2V)\). Constants in the
+proof may depend on the four parameters in the statement. We may take
+\(V\) sufficiently large, since
+\(1\leq \tau((Mv)_W)/\tau(M_W)\leq\tau(v)\).
+
+\smallskip
+\noindent\textit{The prime powers.}
+Define
+\[
+ z_p=
+ \begin{cases}
+ z,&p\leq W\ \text{and either }\rho\geq0\ \text{or }p\nmid M,\\
+ 1,&\text{otherwise}.
+ \end{cases}
+\]
+If \(\rho>0\), define the nonnegative multiplicative function \(g\)
+by \(g(1)=1,\ g(p)=0\), and
+\[
+ g(p^a)=\left(\frac{a+1}{2}\right)^\rho
+          -\left(\frac a2\right)^\rho\qquad(a\geq 2).
+\]
+For \(\rho\leq 0\) take \(g(1)=1\) and \(g(r)=0\) for \(r>1\).
+Then
+\begin{equation}\label{eq:one-majorant}
+ \left(\frac{\tau((Mv)_W)}{\tau(M_W)}\right)^\rho
+ \leq \prod_{p\mid v} z_p\sum_{r\mid v}g(r).
+\end{equation}
+Indeed, if \(p\leq W\), \(p^a\Vert v\) with \(a\geq1\), and
+\(p^b\Vert M\), the local quotient before raising to the power
+\(\rho\) is \(1+a/(b+1)\). For positive \(\rho\) use the upper bound
+\(a+1\) and telescope the sum of \(g(p^j)\). For negative \(\rho\)
+use the lower bound \(2\) when \(b=0\), and \(1\) otherwise.
+For \(p>W\) the local quotient equals one.
+
+Every \(r\) in the support of \(g\) is powerful, that is, every
+prime dividing it occurs to exponent at least two. There are
+\(O(t^{1/2})\) such integers up to \(t\), as each is of the form
+\(a^2 b^3\) with \(b\) squarefree. For \(r\mid v\) the product
+\(g(r)R_C(v)\prod_{p\mid v}z_p\) is \(O_\epsilon(v^\epsilon)\)
+for every \(\epsilon>0\), by the elementary divisor bound.
+Discarding the congruence and the primality conditions, the part of
+\eqref{eq:one-majorant} with \(r>V^{1/3}\) thus contributes at most
+\[
+ \ll_\epsilon V^{1+\epsilon}
+ \sum_{\substack{r>V^{1/3}\\ r\ {\rm powerful}}}\frac1r
+ \ll_\epsilon V^{5/6+\epsilon}.
+\]
+Taking \(\epsilon=1/48\) makes this admissible, since \(V/D\geq V^{7/8}\).
+
+\smallskip
+\noindent\textit{Selection of a squarefree divisor.}
+For each \(v\) choose the least integer \(i\geq16\) for which
+\[
+ E_0=\prod_{\substack{p\mid v\\p\leq V^{1/i}}}p\leq V^{1/4}.
+\]
+Such an \(i\) exists and \(i\leq 1+\log V/\log 2\) for large \(V\).
+If \(i=16\), set \(E=E_0\) and \(y=V^{1/16}\). Otherwise put
+\(y=V^{1/(i-1)}\). Multiply \(E_0\) successively by the primes
+dividing \(v\) in \((V^{1/i},y]\), in increasing order, stopping
+as soon as the product exceeds \(V^{1/4}\). The minimality of \(i\)
+ensures that this is possible. Denote the resulting product by \(E\).
+In either case \(E\) is squarefree, divides \(v\), and has all its
+prime factors at most \(y\). Further,
+\[
+ E\leq V^{1/4+1/16}\leq V^{1/3},
+ \qquad E>V^{1/4}\quad\text{if }i>16.
+\]
+All primes dividing \(v\) but not \(E\) exceed \(V^{1/i}\), so
+there are at most \(i\log(2V)/\log V\leq i+2\) of them. With
+\(B_0=(1+C/2)\max(1,z)\), it follows that
+\begin{equation}\label{eq:one-small-primes}
+ R_C(v)\prod_{p\mid v}z_p
+ \leq B_0^{i+2}R_C(E)\prod_{p\mid E}z_p.
+\end{equation}
+
+\smallskip
+\noindent\textit{The sieve on a progression.}
+Fix \(i,E,r\) as above with \(r\leq V^{1/3}\), and put
+\(K=\operatorname{lcm}(D,E,r)\). The conditions
+\(v\equiv u\pmod D,\ E\mid v,\ r\mid v\) are either inconsistent
+or specify one residue class modulo \(K\). We have
+\[
+ K\leq V^{19/24},\qquad V/K\geq V^{5/24}.
+\]
+Let \(B_1\) be a sufficiently large constant depending only on \(h\).
+Write \(\xi=V^{1/(B_1i)}\), and let \(P\) be the product of the primes
+\(2h<p\leq\xi\) not dividing \(K\Delta\).
+For every \(p\mid P\) we may exclude the \(h\) roots of
+\[
+ v\prod_{\ell=1}^m (A_\ell v+c_\ell)\equiv0\pmod p.
+\]
+They are distinct by the definition of \(\Delta\). The root zero
+is excluded by the choice of \(E\), and the prime values of the
+linear forms exceed \(\xi\) since \(V-H>\xi\). Each squarefree
+\(d\mid P\) therefore gives \(h^{\omega(d)}\) simultaneous root
+classes modulo \(d\), each meeting the progression in
+\(V/(Kd)+O(1)\) integers.
+
+We include the upper bound sieve calculation to make its uniformity
+in the omitted primes explicit. Use Selberg's upper bound sieve
+\cite{HR} with \(Z=V^{1/24}\). For \(d\mid P\) put
+\[
+ q(d)=\frac{h^{\omega(d)}}d,\qquad
+ G(d)=\prod_{p\mid d}\frac{h}{p-h},\qquad
+ G_*=\sum_{\substack{d\mid P\\d\leq Z}}G(d).
+\]
+Choose real weights \(\lambda_d\) by
+\[
+ q(d)\lambda_d=\frac{\mu(d)}{G_*}
+             \sum_{\substack{f\mid P,\ f\leq Z\\d\mid f}}G(f).
+\]
+Thus \(\lambda_1=1\) and \(\lambda_d=0\) for \(d>Z\).
+Also \(|\lambda_d|\leq1\). Indeed, for each \(a\mid P/d\) with
+\(a\leq Z/d\), all \(ae\) with \(e\mid d\) occur in \(G_*\), and
+\(\sum_{e\mid d}G(e)=G(d)/q(d)\).
+For \(d,e\mid P\) we have
+\[
+ q(\operatorname{lcm}(d,e))
+    =q(d)q(e)\sum_{\ell\mid\gcd(d,e)}\frac1{G(\ell)}.
+\]
+Moreover, summing the defining formula over \(d\) divisible by
+\(\ell\) gives
+\(\sum_{\ell\mid d,\ d\mid P}q(d)\lambda_d=\mu(\ell)G(\ell)/G_*\)
+for \(\ell\mid P,\ \ell\leq Z\), and zero for \(\ell>Z\).
+Consequently
+\[
+ \sum_{d,e\mid P}\lambda_d\lambda_e q(\operatorname{lcm}(d,e))
+ =\frac1{G_*}.
+\]
+The square of the sum of \(\lambda_d\) over \(d\mid P\) dividing
+\(v\prod_{\ell=1}^m(A_\ell v+c_\ell)\) majorizes the indicator of
+the sifted set. Expanding the square and using the root counts bounds
+the number of \(v\) under consideration by
+\[
+ \frac{V}{K G_*}
+ +O\left(\sum_{\substack{d,e\mid P\\d,e\leq Z}}
+ h^{\omega(\operatorname{lcm}(d,e))}\right)
+ =\frac{V}{K G_*}+O_h(Z^3),
+\]
+where \(h^{\omega(n)}\ll_h n^{1/2}\) was used.
+
+Give the divisors \(d\) of \(P\) probabilities proportional to
+\(G(d)\). The expectation of \(\log d\) is
+\[
+ \sum_{p\mid P}\frac{h\log p}{p}\ll h\log(2\xi).
+\]
+With \(B_1\) large enough this is at most \(\tfrac12\log Z\)
+for all sufficiently large \(V\). Markov's inequality gives
+\(G_*\geq \tfrac12\prod_{p\mid P}(1-h/p)^{-1}\).
+Mertens' estimate, together with
+\((1-h/p)^{-1}\leq1+2h/p\) for \(p>2h\), yields
+\[
+ \frac1{G_*}\ll_h
+ \frac{R_{2h}(K|\Delta|)}{(\log(2\xi))^h}.
+\]
+Since \(Z^3=V^{1/8}\) and \(\log(2\xi)\gg_h L/i\), the upper
+bound for the number of \(v\) is therefore
+\begin{equation}\label{eq:one-sifted}
+ \ll_h \frac{V}{K}\left(\frac iL\right)^h R_{2h}(K|\Delta|).
+\end{equation}
+
+\smallskip
+\noindent\textit{Summation of the divisors.}
+Choose \(B>4\log B_0+4\). Put \(\theta=0\) if \(i=16\) and
+\(\theta=B/\log y\) otherwise. For \(i>16\) we may insert the
+factor
+\[
+ \left(\frac{E}{V^{1/4}}\right)^\theta
+ =E^\theta\exp\bigl(-B(i-1)/4\bigr)\geq1.
+\]
+Write \(b_{16}=1\) and \(b_i=\exp(-B(i-1)/4)\) for \(i>16\).
+Inserting \eqref{eq:one-small-primes} and \eqref{eq:one-sifted}
+into the sum and using \(R_{2h}(K|\Delta|)
+\leq R_{2h}(D)R_{2h}(E)R_{2h}(r)R_{2h}(|\Delta|)\), the contribution
+for this \(i\) is at most
+\begin{equation}\label{eq:one-layer}
+ \ll \frac VD\left(\frac iL\right)^h B_0^{i+2} b_i\,
+ R_{2h}(D)R_{2h}(|\Delta|)\,\mathcal E_i,
+\end{equation}
+where, on enlarging the ranges of the nonnegative sums, we may take
+\[
+ \mathcal E_i=
+ \sum_{\substack{E\ {\rm squarefree}\\p\mid E\Rightarrow p\leq y}}
+ \sum_{r\geq1}
+ \frac{D\,E^\theta R_C(E)R_{2h}(E)R_{2h}(r)g(r)}
+      {\operatorname{lcm}(D,E,r)}
+ \prod_{p\mid E}z_p.
+\]
+We evaluate an upper bound by an Euler product. For \(p\nmid D\)
+the local factor equals
+\[
+ 1+\one_{p\leq y}\frac{z_p p^\theta}{p}+O_{B,m,C,\rho}(p^{-2}).
+\]
+Indeed \(p^\theta\leq e^B\) for \(p\leq y\), and if \(p^a\Vert r\)
+with \(a\geq2\), the denominator contains \(p^a\) whether or not
+\(p\mid E\). The sum of \(g(p^a)p^{-a}\) over \(a\geq2\) is
+\(O_\rho(p^{-2})\). For \(p\mid D\) squarefreeness replaces the
+denominator \(p^a\) in these terms by \(p^{a-1}\), and the term
+with \(p\mid E,\ p\nmid r\) is bounded. The whole factor at such
+a prime is \(O_{B,m,C,\rho}(1)\).
+
+For \(i>16\) we have
+\[
+ \sum_{p\leq y}\frac{p^\theta-1}{p}
+ \leq\frac{B e^B}{\log y}\sum_{p\leq y}\frac{\log p}{p}
+ \ll_B 1,
+\]
+and for \(i=16\) the sum vanishes. Thus for a constant \(C_2\geq1\)
+the preceding factors give
+\begin{align*}
+ \mathcal E_i
+ &\ll C_2^{\omega(D)}\exp\left(\sum_{p\leq y}\frac{z_p}{p}\right)\\
+ &\ll C_2^{\omega(D)} R_{C_2}(M)\log(2y)
+       \bigl(\log(2\min(y,W))\bigr)^{z-1}.
+\end{align*}
+Here the primes \(p\mid M\) for negative \(\rho\) cost at most
+\(\exp((1-z)\sum_{p\mid M}1/p)\), which is bounded by \(R_{C_2}(M)\)
+on increasing \(C_2\).
+
+Finally \(y\leq V\), and \(V\leq y^i\) gives
+\(\log(2\min(V,W))\leq i\log(2\min(y,W))\). Hence the last
+logarithmic power in the estimate for \(\mathcal E_i\) is at most
+\[
+ i^{\max(0,1-z)}
+ \bigl(\log(2\min(V,W))\bigr)^{z-1}.
+\]
+Using \(\log(2y)\leq L\) in \eqref{eq:one-layer}, we are left with
+the convergent series
+\(\sum_{i\geq16} i^{h+\max(0,1-z)}B_0^{i+2}b_i\).
+The factor \(R_{2h}(D)\) is at most \((1+h)^{\omega(D)}\), and
+\(R_{2h}(|\Delta|)R_{C_2}(M)\leq R_{C_1}(M|\Delta|)\) for
+sufficiently large \(C_1\). This proves the lemma.
+\end{proof}
+
+\begin{corollary}\label{cor:poly}
+Retain the hypotheses of Lemma~\ref{lem:one} with \(D=1\).
+Let \(F_1,\ldots,F_s\) be nonzero polynomials in \(\mathbb Z[t]\)
+of degrees at most \(d\), with coefficients of absolute value at
+most \((2V)^J\). For each \(\nu\) choose any nonzero coefficient
+\(b_\nu\) of \(F_\nu\). Then
+\begin{align*}
+ &\sum_{\substack{V\leq v<2V\\ A_i v+c_i\in\PP\ (1\leq i\leq m)\\
+                  F_\nu(v)\ne0\ (1\leq\nu\leq s)}}
+ R_C(v)\left(\frac{\tau((Mv)_W)}{\tau(M_W)}\right)^\rho
+ \prod_{\nu=1}^s R_C(|F_\nu(v)|)\\
+ &\hspace{7mm}\ll
+ \frac{V}{(\log(2V))^m}
+ \bigl(\log(2\min(V,W))\bigr)^{2^\rho-1}
+ R_{C_1}(M|\Delta|)\prod_{\nu=1}^s R_{C_1}(|b_\nu|).
+\end{align*}
+The constants may now depend also on \(s,d,J\).
+\end{corollary}
+
+\begin{proof}
+We may assume \(s\geq1\) and \(V\) large. Write
+\(F=\prod_{\nu=1}^s F_\nu\) and \(b=\prod_{\nu=1}^s b_\nu\).
+Take \(w=c\log V\) with a fixed \(c>0\) small enough that
+\(\prod_{p\leq w}p\leq V^{1/8}\), as is possible by Chebyshev's
+estimate. For the terms in the sum we have
+\(1\leq |F(v)|\leq (2V)^{O_{s,d,J}(1)}\). The primes exceeding \(w\)
+contribute a bounded factor, since
+\[
+ \sum_{\substack{p\mid F(v)\\p>w}}\frac1p
+ \leq \frac{\log |F(v)|}{w\log w}\ll_{s,d,J}1.
+\]
+For all primes \(p\), we have \((1+C/p)^s\leq1+C_3/p\) for some
+\(C_3\) depending only on \(s,C\). Removing the primes dividing
+\(b\) and expanding the remaining product gives
+\[
+ \prod_{\nu=1}^s R_C(|F_\nu(v)|)
+ \ll \prod_{\nu=1}^s R_{C_3}(|b_\nu|)
+ \sum_{\substack{D\mid\prod_{p\leq w,\ p\nmid b}p\\D\mid F(v)}}
+       \frac{C_3^{\omega(D)}}{D}.
+\]
+For \(p\nmid b\) each factor of \(F\) is nonzero as a polynomial
+modulo \(p\). Thus \(F\) has at most \(sd\) roots modulo \(p\).
+The Chinese remainder theorem bounds the number of classes modulo
+each \(D\) in the sum by \(\max(1,sd)^{\omega(D)}\).
+For each class apply Lemma~\ref{lem:one}, dropping the conditions
+\(F_\nu(v)\ne0\) after expansion. All the resulting factors depending
+on \(D\) sum to at most
+\[
+ \prod_p\left(1+\frac{C_1 C_3\max(1,sd)}{p^2}\right)\ll 1.
+\]
+Increasing \(C_1\) to include \(C_3\) completes the proof.
+\end{proof}
+
+\section{Divisor tuples and the ends of the range}\label{sec:bounds}
+
+For functions of $n$ we shall use the notation
+\[
+ \langle f\rangle_X=\frac{L}{X}
+      \sum_{\substack{X<n\le2X\\n+b\in\PP}}f(n).
+\]
+The prime number theorem gives $\langle 1\rangle_X\to1$.
+In this section $k$ denotes the number of divisors under consideration.
+It need not be the order of the moment.
+
+\subsection*{The factorization associated with a tuple}
+
+Write $[k]=\{1,\ldots,k\}$. Given an ordered tuple of divisors
+$d_1,\ldots,d_k$ of $n$, we associate to it positive integers $v_S$,
+one for each $S\subseteq[k]$, including $\varnothing$. At a prime
+$p^e\Vert n$, put one factor $p$ into $v_{S_h}$ for each $1\le h\le e$,
+where
+\[
+ S_h=\{i\in[k]:v_p(d_i)\ge h\}.
+\]
+The sets $S_h$ decrease under inclusion. It follows that
+\begin{equation}\label{eq:canonical}
+ n=\prod_{S\subseteq[k]}v_S,\qquad
+ d_i=\prod_{S\ni i}v_S,\qquad
+ (v_S,v_T)=1\quad\text{if }S,T\text{ are incomparable}.
+\end{equation}
+Conversely, at each prime the sets indexing the factors divisible
+by that prime form a chain. List them in decreasing order, repeating
+$S$ exactly $v_p(v_S)$ times. Membership of $i$ then occurs in
+precisely the first $v_p(d_i)$ positions. This recovers the sets
+$S_h$ and proves uniqueness. We call tuples satisfying
+\eqref{eq:canonical} canonical. For $k=0$ we simply have
+$v_\varnothing=n$.
+
+\begin{lemma}\label{lem:box}
+Let $V_S$ be powers of two with $V_S\ge1$ and consider canonical
+tuples in a box $V_S\le v_S<2V_S$. Fix $0\le j\le k$ and impose
+the conditions $d_i+a\in\PP$ for $1\le i\le j$, with the tested
+divisors pairwise distinct and strictly less than $n$. We may
+also impose $n+b\in\PP$. For each tested product $M$ among
+$n,d_1,\ldots,d_j$, let $V(M)$ be the largest $V_S$ occurring in
+its factorization in \eqref{eq:canonical}. If $\rho$ is real,
+$z=2^\rho$, $C\ge0$ and $2\le W\le\infty$, then
+\begin{equation}\label{eq:box}
+ \sum_{\text{tuples}}\tau(n_W)^\rho R_C(n)
+ \ll
+ \prod_S\left\{V_S\bigl(\log(2\min(V_S,W))\bigr)^{z-1}\right\}
+ \prod_{M\ {\rm tested}}\frac1{\log(2V(M))}.
+\end{equation}
+The implied constant is independent of the box and $W$.
+\end{lemma}
+
+\begin{proof}
+Order the variables by decreasing $V_S$, resolving ties in any fixed
+way. We sum them successively in this order. Each prime condition is
+used at the first variable occurring in its product. Thus when $v$
+is being summed, the conditions to be used are of the form
+$A_i v+c_i\in\PP$, where $c_i=a$ or $b$, and the $A_i$ are monomials
+in the variables still to be summed.
+
+For every tuple counted, the determinants of any two forms used
+at this step are nonzero. For two divisors a zero determinant would
+give equal divisors, since $a\ne0$. For $n$ and $d_i$, a zero
+determinant would give $n/d_i=b/a$ and hence
+\[
+             n+b=(n/d_i)(d_i+a).
+\]
+This is impossible since $n/d_i$ is an integer exceeding one and
+both tested values are prime. These nonvanishing conditions involve
+only later variables. We may therefore drop the coprimality and
+distinctness restrictions in taking upper bounds, retaining the
+nonvanishing of the determinants required at every step.
+
+Let $H$ be the product of all the later variables. Before summing
+$v$ we write
+\[
+ \tau((Hv)_W)^\rho=
+ \tau(H_W)^\rho
+ \left(\frac{\tau((Hv)_W)}{\tau(H_W)}\right)^\rho .
+\]
+Initially we also use $R_C(n)\le\prod_S R_C(v_S)$.
+Lemma~\ref{lem:one} with $D=1$ supplies the factor in
+\eqref{eq:box} belonging to $v$ and one logarithmic denominator for
+each form used here. The extra factors in the bound are products of
+$R_{C'}$ evaluated at the absolute values of nonzero polynomials in
+the remaining variables. Indeed $H$, the slopes and the determinants
+are all such polynomials. Their degrees, coefficients and number
+are bounded in terms of the fixed data.
+
+We explain why this last property suffices to continue the argument.
+At a later step write each such polynomial as a polynomial in $v$.
+If it vanishes identically after the later variables are fixed, the
+nonvanishing condition excludes that tuple. Otherwise select one
+nonzero coefficient. There are only boundedly many choices, which
+may be treated separately, retaining the nonvanishing of the selected
+coefficient. Every later variable is at most $2V$ when $v$ is
+summed in $[V,2V)$. Hence the coefficients have size at most
+$(2V)^J$ for a fixed $J$. Corollary~\ref{cor:poly} now applies.
+It leaves factors of the same kind evaluated at the selected
+coefficients and at the new slopes, determinants and product $H$.
+Multiple factors can be combined by increasing $C'$, since for
+fixed $u$ one has $(1+C'/p)^u\le1+C''/p$. This proves the asserted
+property inductively. At the last step only fixed nonzero integers
+remain in these factors. Multiplying the resulting bounds proves
+\eqref{eq:box}.
+\end{proof}
+
+\begin{corollary}\label{cor:full}
+Let $X<n\le2X$ and let the first $j$ divisors be distinct, proper
+and larger than $X^\varepsilon$, where $0<\varepsilon<1$ is fixed.
+The other $k-j$ divisors are unrestricted. Then
+\begin{equation}\label{eq:full}
+ \sum_{n,d_1,\ldots,d_k}
+ \tau(n)^\rho R_C(n)\vartheta(n+b)
+        \prod_{i=1}^j\vartheta(d_i+a)
+ \ll X L^{2^k z-1},\qquad z=2^\rho.
+\end{equation}
+The factor $\vartheta(n+b)$ may be omitted. If some $v_S<X^\delta$,
+where $0<\delta<2^{-k-1}$, the bound for these tuples may be
+multiplied by $(\delta+1/L)^z$, uniformly in $\delta$.
+\end{corollary}
+
+\begin{proof}
+In each box meeting the prescribed ranges, the logarithm of a
+positive tested value is $O_{a,b,k}(\log(2V(M)))$, since the product
+has at most $2^k$ factors. Apply Lemma~\ref{lem:box} with $W=\infty$.
+Write $V_S=2^{h_S}$. The product of the $V_S$ is between
+$2^{-2^k}X$ and $2X$, so that a largest $h_S$ is of order $L$.
+After the other indices have been chosen there are only $O_k(1)$
+choices for this largest one. Its logarithmic weight is $O(L^{z-1})$.
+Each of the other indices contributes at most
+\[
+        \sum_{0\le h\ll L}(1+h)^{z-1}\ll_z L^z .
+\]
+This proves \eqref{eq:full}. If $v_S<X^\delta$, its index cannot
+be a largest one for $X$ sufficiently large. The same sum for this
+index is $O_z((1+\delta L)^z)$. Summing over the finitely many choices
+of $S$ proves the last assertion.
+\end{proof}
+
+\subsection*{Bounds on shorter logarithmic intervals}
+
+For $1\le U\le\log(2X)$ put
+\[
+ Y_U(n)=\sum_{\substack{d\mid n,\ d<n\\e^U<d\le e^{2U}}}
+                       \one_{d+a\in\PP},
+ \qquad D_U(n)=\tau(n_{e^{2U}}).
+\]
+It is important here to use only the prime factors up to $e^{2U}$
+in the auxiliary divisor weight. Put $(y)_0=1$ and
+$(y)_j=y(y-1)\cdots(y-j+1)$ for $j\ge1$.
+
+\begin{lemma}\label{lem:short}
+For every fixed integer $j\ge0$ and every real $\rho$ we have
+\begin{equation}\label{eq:falling}
+       \langle D_U^\rho (Y_U)_j\rangle_X
+           \ll U^{2^j\,2^\rho-1-j}.
+\end{equation}
+Consequently, for every fixed $s>0$, writing $Q=2^s$ and
+$\beta=Q-1-s$, we have
+\begin{equation}\label{eq:short}
+              \langle Y_U^s\rangle_X\ll_s U^\beta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The falling factorial counts ordered, distinct divisors. Use
+Lemma~\ref{lem:box} with $k=j$, $W=e^{2U}$ and $C=0$. In any box
+meeting the conditions, $\log(2V(n))\gg_j L$ and
+$\log(2V(d_i))\gg_j U$. Thus the prime conditions cost at most
+a factor $O_j(L^{-1}U^{-j})$. Again a largest index has only
+$O_j(1)$ choices when the others have been fixed, and
+$\log(2\min(V(n),W))\asymp_j U$. Every nonempty coordinate
+divides one of the $d_i$ and so is at most $e^{2U}$. If the empty
+coordinate is not the largest, its scale is bounded by one of
+these scales as well. Hence all the $2^j-1$ other indices contribute
+$O(U^z)$ each, where $z=2^\rho$, and the largest contributes
+$O(U^{z-1})$. Multiplication by $L/X$ proves \eqref{eq:falling},
+also when $j=0$.
+
+For $m=\lfloor s\rfloor$ or $\lfloor s\rfloor+1$ we claim that
+\begin{equation}\label{eq:integer-upper}
+        \langle D_U^{s-m} Y_U^m\rangle_X\ll U^{Q-1-m}.
+\end{equation}
+For $m=0$ this is \eqref{eq:falling} with $j=0$. For $m\ge1$,
+expand $y^m$ as a nonnegative linear combination of $(y)_j$,
+$1\le j\le m$, by grouping the $m$ positions according to equal
+values. In \eqref{eq:falling} with $\rho=s-m$, the difference of
+the exponents at $j+1$ and $j$ is $2^j2^{s-m}-1\ge0$ for $j\ge1$,
+because $s-m\ge-1$. The term $j=m$ therefore gives the asserted
+bound. If $s$ is an integer, \eqref{eq:short} follows at once.
+Otherwise put $m=\lfloor s\rfloor$, $\theta=s-m$. The pointwise
+identity
+\[
+ Y_U^s=
+ (D_U^{s-m}Y_U^m)^{1-\theta}
+ (D_U^{s-m-1}Y_U^{m+1})^\theta
+\]
+and H\"older's inequality give \eqref{eq:short} from the two
+bounds in \eqref{eq:integer-upper}. We take $y^0=1$ also at $y=0$.
+\end{proof}
+
+We shall also need the corresponding estimate with all divisors
+above a fixed power of $X$. Write
+\[
+ Y(n;\varepsilon)=\sum_{\substack{d\mid n,\ d<n\\d>X^\varepsilon}}
+                          \one_{d+a\in\PP}.
+\]
+For $m=\lfloor s\rfloor+1$ we have
+\begin{equation}\label{eq:UI}
+ \big\langle \tau(n)^{s-m}Y(n;\varepsilon)^m\big\rangle_X
+       \ll_{s,\varepsilon} L^{Q-1-m}.
+\end{equation}
+Indeed apply \eqref{eq:full} with $k=j$ to each falling factorial,
+dividing by a factor $\gg_\varepsilon L$ for each logarithmic
+prime weight, and multiplying by $L/X$. The bound at index $j$
+is $O_\varepsilon(L^{2^j2^{s-m}-1-j})$. The same comparison of
+exponents proves \eqref{eq:UI}.
+
+\begin{corollary}\label{cor:tails}
+For $0<s<1$ and $D\ge e^2$ we have
+\begin{equation}\label{eq:small-tail}
+ \left\langle
+ \left(\sum_{\substack{d\mid n,\ d<n\\ d>D}}\one_{d+a\in\PP}\right)^s
+ \right\rangle_X\ll_s(\log D)^\beta .
+\end{equation}
+For $s>1$ we have
+\begin{align}
+ \langle \omega_a^*(n)^s\rangle_X&\ll_s L^\beta,\label{eq:all-upper}\\
+ \limsup_{X\to\infty} L^{-\beta}
+ \big\langle|\omega_a^*(n)-Y(n;\varepsilon)|^s\big\rangle_X
+       &\ll_s \varepsilon^\beta .\label{eq:large-tail}
+\end{align}
+\end{corollary}
+
+\begin{proof}
+Strict convexity of $2^s-1-s$, with zeros at $0$ and $1$, gives
+$\beta<0$ in the first range and $\beta>0$ in the second.
+Take $U=1,2,4,\ldots$ in \eqref{eq:short}. If $s<1$, subadditivity
+of $x^s$ on the positive half-line bounds the left side of
+\eqref{eq:small-tail} by a constant times
+$\sum_{U\ge(\log D)/2} U^\beta$ over these powers of two.
+The series is bounded by a constant times its first term.
+For $s>1$ use Minkowski's inequality instead. The $s$-norm for
+the sum of the blocks with $U\le H$ is at most
+\[
+       \sum_{U\le H}\langle Y_U^s\rangle_X^{1/s}
+          \ll_s H^{\beta/s}\qquad(1\le H\le\log(2X)).
+\]
+Divisors $d\le e$ and the divisor $n$ itself contribute $O(1)$ to
+the norm. Taking $H=\log(2X)$ and $H=\varepsilon L$, respectively,
+proves both assertions.
+\end{proof}
+
+\section{Orders at most one}\label{sec:lower}
+
+Suppose first that $0<s<1$. For fixed $D$ let $W_D$ be the expression
+in \eqref{eq:W} with the sum restricted to $d\le D$. For $n>D$ put
+\[
+       W_D(n)=\one_{a=b}+
+                \sum_{\substack{d\mid n,\ d\le D\\d+a\in\PP}}1.
+\]
+On writing $r=n+b$, the condition $d\mid n$ is exactly
+$r\equiv b\pmod d$. Consequently $W_D(n)$ is determined by $r$
+modulo the least common multiple of the positive integers up to
+$D$. This modulus is fixed. By the prime number theorem for
+arithmetic progressions, the limiting distribution of the residue
+of $r$ is uniform on the reduced classes. Thus
+\begin{equation}\label{eq:fixed}
+       \lim_{X\to\infty}\langle W_D(n)^s\rangle_X=\EE W_D^s.
+\end{equation}
+This argument gives joint convergence for any fixed finite
+collection of cutoffs, by using the largest of the moduli.
+
+For $D'>D\ge e^2$ take $X>D'$. The difference
+$W_{D'}(n)-W_D(n)$ counts only proper divisors. Applying
+\eqref{eq:small-tail} and then taking $X\to\infty$ gives
+\[
+       \EE (W_{D'}-W_D)^s\ll_s(\log D)^\beta .
+\]
+As $D'\to\infty$, monotone convergence proves the same estimate
+with $W_{a,b}$ in place of $W_{D'}$. In particular $W_{a,b}$ is
+finite almost surely and has finite $s$th moment.
+
+The divisor $n$ requires separate consideration. If $a=b$, its
+contribution is identically one on the shifted primes and is
+already included in $W_D(n)$. If $a\ne b$, the simultaneous
+conditions $n+a,n+b\in\PP$ hold for $O_{a,b}(X/L^2)$ integers
+in our interval, by Lemma~\ref{lem:one} with the two distinct
+linear forms, $D=M=1$ and $\rho=C=0$. It follows from
+$|u^s-v^s|\le |u-v|^s$ for $u,v\ge0$ and \eqref{eq:small-tail} that, for $X>D$,
+\[
+ \left|\langle \omega_a^*(n)^s\rangle_X-
+           \langle W_D(n)^s\rangle_X\right|
+   \ll_s (\log D)^\beta+L^{-1}.
+\]
+Taking $X\to\infty$ in \eqref{eq:fixed} and then $D\to\infty$ proves
+\begin{equation}\label{eq:less}
+           \langle\omega_a^*(n)^s\rangle_X\longrightarrow
+               \EE W_{a,b}^s .
+\end{equation}
+
+To see positivity, for each $p\mid b$ choose a residue different
+from $0$ and $a$ modulo $p$. Such a residue exists also at $2$
+if $2\mid b$, since $a$ is then even. The Chinese remainder theorem
+and Dirichlet's theorem give a prime $q>a$ in the prescribed classes.
+If $|b|=1$ any sufficiently large prime will do. The integer $d=q-a$
+is coprime to $b$, so the event $U\equiv b\pmod d$ has probability
+$1/\varphi(d)>0$. In fact, the first moment of $W_{a,b}$ is infinite. Run $q$
+through the primes in the same reduced residue class, taking all
+large primes when $|b|=1$. By monotone convergence,
+\[
+ \EE W_{a,b}\ \ge\ \sum_q\frac1{\varphi(q-a)}
+          \ \ge\ \sum_q\frac1{q-a}=\infty ,
+\]
+where the last assertion follows by partial summation from the
+prime number theorem for this fixed progression. Thus the limiting
+variable can have all positive moments below one without having
+a finite mean.
+
+At $s=1$ we use Fan's first-moment theorem
+\cite[Theorem~2.2]{Fan}. In our notation its leading coefficient is
+\[
+ \prod_{p\nmid a}\left(1+\frac{1}{(p-1)^2}\right)
+ \prod_{\substack{p\mid b\\p\nmid a}}
+           \frac{(p-1)(p-2)}{(p-1)^2+1}.
+\]
+For $p\mid a$ the factor in \eqref{eq:singular} at $s=1$ is one.
+For $p\mid b$, $p\nmid a$, it is $(p-2)/(p-1)$. At the remaining
+primes, using $\sum_{e\ge1} e p^{-e}=p/(p-1)^2$ gives
+$1+1/(p-1)^2$. This identifies the coefficient with
+$\mathfrak S_1(a,b)$ and proves the middle assertion of
+\eqref{eq:main}.
+
+\section{Transfer on the interior}\label{sec:transfer}
+
+The order in which we treat the primality conditions will be important.
+The variable \(v_\varnothing\) occurs in \(n\) and in none of the \(d_i\).
+Once we have treated \(n+b\), we can use \(v_{\{i\}}\) for \(d_i+a\).
+The difficulty is that a sieve condition already imposed on \(n+b\)
+would still depend on \(v_{\{i\}}\). We shall average that condition
+over a prime factor of \(v_\varnothing\) before proceeding to the
+other forms.
+
+For a nonzero integer \(c\) and \(M\ge1\) define
+\[
+ D_{c,w}(M)=\prod_{\ell\le w}
+  \frac{\ell}{\ell-1}
+  \frac{\#\{t\in\mathbb F_\ell^\times:tM+c\ne0\}}{\ell-1},
+\]
+where products indexed by \(\ell\) run over primes and the
+inequality inside the braces is in \(\mathbb F_\ell\). This is the normalized
+proportion of unit classes surviving the conditions at primes up
+to \(w\) when the product \(M\) is multiplied by a unit at each
+such prime.
+
+\begin{proposition}\label{prop:transfer}
+Fix \(s>1\), \(Q=2^s\), integers \(0\le j\le k\), and \(\delta>0\).
+Let \(L=\log X\). Sum over the canonical tuples \((v_S)_{S\subseteq[k]}\)
+with
+\[
+ n=\prod_{S\subseteq[k]}v_S\in(X,2X],\qquad
+ d_i=\prod_{S\ni i}v_S,\qquad v_S\ge X^\delta .
+\]
+Thus \(v_S\) and \(v_T\) are coprime whenever \(S,T\) are incomparable
+under inclusion. We may further restrict each \((\log d_i)/L\) to a
+fixed interval. Let \(F\) be a bounded function of the valuations of
+\(n\) at a fixed finite set of primes. For every sufficiently large
+fixed \(B\), with \(w=L^B\), we have
+\begin{align*}
+ &\sum_{(v_S)}\tau(n)^{s-k}F(n)\,
+       \vartheta(n+b)\prod_{i=1}^j\vartheta(d_i+a)\\
+ &\qquad =
+   \sum_{(v_S)}\tau(n)^{s-k}F(n)\,
+       D_{b,w}(n)\prod_{i=1}^j D_{a,w}(d_i)
+       +o\bigl(XL^{Q-1}\bigr).
+\end{align*}
+Here \(a,b\) are fixed nonzero integers and \(\vartheta\) is the
+logarithm on primes and zero elsewhere. The assertion includes \(k=0\),
+when the only variable is \(v_\varnothing=n\).
+\end{proposition}
+
+\begin{proof}
+Write \(\alpha=s-k\), \(z=2^\alpha\), \(m=2^k\), so that \(mz=Q\),
+and put \(\lambda=\log L\). We may suppose \(|F|\le1\).
+Two elementary
+facts will be used repeatedly. For \(M\mid n\),
+\begin{equation}\label{eq:transfer-local}
+ 0\le D_{c,w}(M)\ll_c R_2(n),\qquad
+ D_{c,w}(uM)=D_{c,w}(M)\quad\text{if }P^-(u)>w .
+\end{equation}
+Indeed the factor at \(\ell\nmid Mc\) equals
+\(1-1/(\ell-1)^2\), and every other factor is at most
+\(\ell/(\ell-1)\). The second assertion follows by permutation of
+the nonzero residues. We also use the following bounds for fixed \(A,C\ge0\),
+\[
+ D_{c,w}(M)\le \prod_{\ell\le w}(1-1/\ell)^{-1}\ll_B\lambda,\qquad
+ \sum_{n\le Y}\tau(n)^A R_C(n)\ll_{A,C}
+ Y(\log(2Y))^{2^A-1}.
+\]
+The latter follows from \cite[Theorem~1.1]{Pollack} with no classes
+excluded, since the value at a prime \(\ell\) is \(2^A(1+C/\ell)\).
+
+We replace the factors in the order \(n+b,d_1+a,\ldots,d_j+a\).
+Denote the sums immediately before and after one replacement by
+\(S_{\rm old}(F)\) and \(S_{\rm new}(F)\). We prove, for each sufficiently
+large fixed \(R\), that
+\begin{equation}\label{eq:transfer-step}
+ |S_{\rm old}(F)-S_{\rm new}(F)|
+ \ll e^{-R} S_{\rm new}(1)+o_R(XL^{Q-1}),
+\end{equation}
+where the implied constant of the first term is independent of \(R\).
+The parameter \(R\) occurs only in the final application of the
+fundamental lemma. In particular \(B\) will be independent of \(R\).
+
+\subsection*{The bands and the selected variable}
+
+At the current step write \(M+c\) for the form in question and \(v\)
+for the variable to be used. Thus \((M,c,v)\) is either
+\((n,b,v_\varnothing)\) or \((d_i,a,v_{\{i\}})\). Every other
+primality condition still to be treated is independent of \(v\).
+Split \(M+c\) into dyadic intervals
+\[
+                    y<M+c\le 2y .
+\]
+Only \(O(L)\) intervals occur, with \(\log y\asymp_\delta L\).
+We use the standard bands of \cite[Section~2]{Hughes} at scale \(y\).
+For definiteness take the dilation parameter \(2\),
+\(\kappa=1/8\) and the upper exponent \(1/4\). Thus
+\[
+ w_1=(\log y)^{1/8},\qquad w_{i+1}=16w_i,\qquad
+ \mathcal P_i=(e^{w_i},e^{2w_i}]\cap\PP ,
+\]
+ending with the last \(N\) such that \(2w_N\le(\log y)^{1/4}\).
+All band primes exceed \(w\) for sufficiently large \(X\), and
+Mertens' theorem gives
+\begin{equation}\label{eq:transfer-band-mass}
+ \sum_{i=1}^N\sum_{p\in\mathcal P_i}\frac1p
+   =N\log 2+O(1)=\frac1{32}\log L+O_\delta(1).
+\end{equation}
+
+We record precisely the estimate we use. By
+\cite[Theorem~12]{Hughes}, for each fixed \(A>0\) there are \(K\)
+and \(B_0\) such that, for each \(K\)-element set \(T\) of band
+indices and
+\(\mathcal A_T=\{\prod_{i\in T}p_i:p_i\in\mathcal P_i\}\),
+\begin{equation}\label{eq:transfer-hughes}
+ \sum_h\left|\sum_{\substack{u\in\mathcal A_T\\y<uh+c\le2y}}
+   \xi(u)(\Lambda-\Lambda_w)(uh+c)\right|
+     \ll_{A,c}y(\log y)^{-A},
+ \qquad
+ \Lambda_w(l)=\prod_{\ell\le w}\frac{\ell}{\ell-1}
+                         \one_{\ell\nmid l}.
+\end{equation}
+Here \(\xi(u)=\prod_{p\mid u}\xi(p)\), \(|\xi(p)|\le1\).
+The hypothesis on the two exponents holds since
+\(1/8<\min(1/4,(1-2/4)/3)\). The shift in that theorem is \(-c\). Its range
+\((\log y)^{B_0}\le w\le\exp((\log y)^{1-\kappa})\)
+contains \(L^B\) for every fixed \(B>B_0+1\), once \(X\) is large.
+We choose the saving \(A\) below. The argument will only use that
+\(K\) is fixed.
+
+\subsection*{The contribution from too few bands}
+
+Call \(v\) marked if it has a prime factor in at least \(K\)
+different bands. We claim that the unmarked part of either sum in
+\eqref{eq:transfer-step} is \(o(XL^{Q-1})\), even in absolute value.
+In this estimate we may bound each \(D\) by \(O_B(\lambda)\).
+Subdivide all variables into dyadic intervals \((V_S,2V_S]\).
+There are \(O(L^{m-1})\) boxes, since
+\(2^{-m}X<\prod_S V_S\le 2X\), and \(V_S\ge X^\delta/2\).
+In each box only \(O_k(1)\) choices of \(y\) occur.
+We keep the corresponding bands but may drop the other interval and
+coprimality restrictions in this upper bound.
+
+For clarity, consider the summation of a variable \(v'\in(V,2V]\)
+when the product of the remaining variables is \(H\). Extract
+\(\tau(H)^\alpha\) and apply \cite[Theorem~1.1]{Pollack} to the
+nonnegative multiplicative function
+\[
+ f_H(l)=\left(\frac{\tau(Hl)}{\tau(H)}\right)^\alpha .
+\]
+We recall the bound in the precise form used here. If \(f\) is
+nonnegative and multiplicative, with \(f(p^a)\le C_1^a\) and
+\(f(l)\le C_2(\eta)l^\eta\) for every \(\eta>0\), we may remove
+\(\nu(p)\le1\) nonzero residue classes at each \(p\le2V\).
+Writing a prime on the sum for these exclusions, the bound is
+\[
+       \sum_{V<l\le2V}' f(l)
+          \ll\frac{V}{\log V}
+              \exp\left(\sum_{p\le2V}\frac{f(p)-\nu(p)}p\right).
+\]
+Here the endpoint and length in Pollack's theorem are \(2V,V\),
+and its lower exponent may be taken to be \(1/4\).
+The function \(f_H\) is multiplicative because its local quotient
+at \(p^e\) is \((1+e/(v_p(H)+1))^\alpha\). It is bounded there by
+\((e+1)^{|\alpha|}\) and on all integers by \(\tau(l)^{|\alpha|}\).
+Thus the two growth hypotheses hold uniformly in \(H\).
+Moreover \(f_H(p)=z\) for \(p\nmid H\), and the other prime values
+are bounded. Uniformly for \(H\ll_k X\),
+\(\sum_{p\mid H}1/p\ll\log(2\lambda)\), by splitting at \(L\).
+Consequently
+\[
+             \sum_{p\le 2V}\frac{f_H(p)}p
+              = z\log\log V+O_{s,k}(\log(2\lambda)).
+\]
+When \(v'\) is the unmarked variable, choose at most \(K-1\)
+exceptional bands and forbid the prime factors of every other band.
+This is effected by multiplying \(f_H\) by a coprimality indicator.
+All band primes are below \(V^{1/2}\). By
+\eqref{eq:transfer-band-mass} the last prime sum is decreased by
+at least \((z/32)\log L-O_{s,k,K,\delta}(\log(2\lambda))\).
+There are \(O_K((1+\lambda)^K)\) possible exceptional sets.
+
+If there is a prime test \(\vartheta(Cv'+c')\) at this summation,
+exclude the one nonzero root of \(Cv'+c'\) at each
+\(p\le V^{1/2}\) with \(p\nmid Cc'\). The tested value exceeds
+\(V^{1/2}\), and \(C\ll_k X\). Thus the sum of the reciprocals of
+the sieving primes is at least
+\(\log\log V-O_{a,b,k}(\log(2\lambda))\).
+The resulting factor \(1/\log V\) pays for the logarithm in
+\(\vartheta\). In all cases Pollack's bound for this variable is
+\[
+ \ll V(\log V)^{z-1}\lambda^{O(1)}
+ \begin{cases}
+ L^{-z/32},&\text{if the unmarked restriction is imposed},\\
+ 1,&\text{otherwise}.
+ \end{cases}
+\]
+Here and below the exponents on \(\lambda\) may depend on fixed
+parameters. We sum \(v_\varnothing\) first, then the singletons,
+then the remaining variables. At every stage there is at most one
+remaining test involving the variable being summed. The extracted
+factor \(\tau(H)^\alpha\) is exactly the weight for the next stage.
+Summing the boxes gives
+\[
+ \ll X L^{m-1+m(z-1)-z/32}\lambda^{O(1)}
+       =o(XL^{Q-1}).
+\]
+This argument also applies when the current test is bounded by
+\(\Lambda_w\ll_B\lambda\).
+
+\subsection*{Separating the marked factor}
+
+For a positive integer \(r\), let \(\omega_i(r)\) count its distinct
+prime factors in \(\mathcal P_i\). Put
+\[
+ \rho_T(r)=
+ \prod_{i\in T}\frac{1}{1+\omega_i(r)}
+ \prod_{\substack{i<\max T\\ i\notin T}}\one_{\omega_i(r)=0}.
+\]
+By \cite[Lemma~14]{Hughes}, when no band prime divides \(v\) twice,
+\[
+ \one_{v\ {\rm marked}}=
+ \sum_{|T|=K}\ \sum_{\substack{v=ur\\u\in\mathcal A_T}}\rho_T(r).
+\]
+For every \(v\) the inner sum for a given \(T\) is at most one.
+Indeed, a nonzero term forces \(T\) to consist of the first \(K\)
+occupied bands. For each selected band the number of choices of the extracted
+prime is \(\omega_i(v)\). If no prime in that band occurs twice,
+then \(1+\omega_i(r)=\omega_i(v)\), and in general
+\(1+\omega_i(r)\ge\omega_i(v)\). This gives both assertions.
+There are \(O_K((1+\lambda)^K)\) choices of \(T\).
+
+We give details on the exceptional tuples, since removing a marked
+factor from \(v\) changes the coprimality conditions. The integers
+\(n\le 2X\) divisible by \(p^2\) for some prime
+\(p>\exp(c_\delta L^{1/8})\) number
+\(O(X\exp(-c_\delta L^{1/8}))\), with \(c_\delta>0\) small enough to
+cover all the bands in use. Even without the coprimality conditions
+there are at most \(\tau_m(n)\) ordered factorizations of \(n\)
+into the \(m\) variables, where \(\tau_m\) is the \(m\)-fold divisor
+function. The sum of any fixed power of \(\tau(n)\tau_m(n)\) up to
+\(2X\) is \(O(XL^{O(1)})\), for example by domination by a fixed
+higher divisor function. Cauchy's inequality therefore makes the
+exceptional contribution \(O_D(XL^{-D})\) for every fixed \(D\).
+This remains true after expansion, since each inner sum is at most
+one and \(\tau(n/u)^\alpha\le\tau(n)^{|\alpha|}\).
+
+Off this exceptional set we have \((u,n/u)=1\), and hence
+\[
+          \tau(n)^\alpha=z^K\tau(n/u)^\alpha.
+\]
+The coprimalities involving \(v=ur\) may be imposed on \(r\)
+in its place. The fixed valuations in \(F\) are unchanged, as are
+all the preceding \(D\)-factors by \eqref{eq:transfer-local}.
+For example, on treating \(d_i+a\) the earlier factor
+\(D_{b,w}(n)\) can be written \(D_{b,w}(n/u)\). Every other
+divisor still tested is itself unchanged, because its product
+in \eqref{eq:canonical} does not contain \(v_{\{i\}}\).
+After these substitutions we restore the exceptional tuples with
+the error just estimated. In particular the coefficient no longer
+contains a restriction \((u,n/u)=1\).
+
+It is also permissible to use \(\Lambda(M+c)\) in place of
+\(\vartheta(M+c)\) in the marked sum. In a dyadic interval of
+scale \(y\), \(O(y^{1/2}\log(2y))\) higher prime powers occur.
+For each possible \(M\) there are at most \(2X/M\) multiples \(n\)
+up to \(2X\), and \(y\gg X^\delta\). The bound
+\(\tau_m(n)\tau(n)^{|\alpha|}=X^{o(1)}\), together with the bounds
+on the expansion, gives a total error \(O(X^{1-\delta/2+o(1)})\).
+
+\subsection*{The cofactor estimate with interval restrictions}
+
+Fix \(y,T\) and all variables that do not occur in \(M\). Write \(t\)
+for the product of these fixed variables, with \(t=1\) for the empty
+product. The remaining variables, after taking \(u\) out of \(v\),
+have product \(h\), so
+\[
+                   M=uh,\qquad n=tuh,\qquad t\le 4X/y .
+\]
+For each ordered factorization of \(h\) under consideration, the
+restrictions on \(u\) other than \(u\in\mathcal A_T\) and
+\(y<uh+c\le2y\) amount to a single interval, possibly empty.
+Indeed every product in an interval restriction is either fixed
+or a fixed positive multiple of \(u\). All the other coefficients
+are independent of \(u\). The interval may depend on the entire
+factorization of \(h\), and we must separate it before using
+\eqref{eq:transfer-hughes}.
+
+We separate the interval by Fourier inversion on the logarithmic
+scale. Intersect the interval with \([1,2X]\) and let its integer
+points be \(l,\ldots,l'\). Convolve the indicator of
+\([\log(l-1/2),\log(l'+1/2)]\) with a smooth probability density
+supported in \([-X^{-3},X^{-3}]\), obtained by dilation of a fixed
+smooth function. At \(\log u\), for every positive integer \(u\),
+this gives the original indicator exactly. Fourier inversion writes
+it as \(\int_{\mathbb R} b(\xi)u^{i\xi}\,d\xi\), where, uniformly
+in the endpoints,
+\[
+        |b(\xi)|\ll \min\{L,|\xi|^{-1},X^3|\xi|^{-2}\}.
+\]
+Indeed the transform of an interval of length \(O(L)\) is
+\(O(\min(L,|\xi|^{-1}))\). One integration by parts in the
+transform of the smoothing density supplies the further factor
+\(O(X^3/|\xi|)\) for \(|\xi|>X^3\). Splitting at \(1/L\)
+and \(X^3\) shows that the displayed majorant has integral \(O(L)\). We use \(b=0\) for the empty
+interval. For every real \(\xi\), \(u^{i\xi}\) is a permitted
+multiplicative coefficient in \eqref{eq:transfer-hughes}.
+
+Here are the bounds needed to group these integrals by \(h\).
+For a fixed outside tuple, the sum of the absolute coefficients of
+the factorizations of \(h\), before inserting \(b(\xi)\), is
+\begin{equation}\label{eq:transfer-coeff}
+                   \ll L^{j+2}\tau(t)^J\tau(h)^J
+\end{equation}
+for a fixed integer \(J\) depending only on \(s,k\).
+This follows from the bound \(\tau_m(h)\) for their number,
+\(\tau(th)^\alpha\le(\tau(t)\tau(h))^{|\alpha|}\), and the bounds
+on the other tests. In particular \(J\) does not depend on \(K\)
+or \(B\). The factor \(z^K\) is absorbed in the implied constant.
+
+For \(\tau(h)\le L^P\), Fourier inversion followed by
+\eqref{eq:transfer-hughes} bounds the error in replacing \(\Lambda\)
+by \(\Lambda_w\), for this outside tuple and \(y,T\), by
+\[
+             \ll \tau(t)^J y L^{j+3+PJ-A}.
+\]
+For \(\tau(h)>L^P\) we use absolute values, bounding the error by
+\[
+ \ll \tau(t)^J L^{j+4-P}
+                  \sum_{uh\le 3y}\tau(h)^{J+1}
+ \ll \tau(t)^J y L^{j+4-P+O_J(1)} .
+\]
+For the second inequality, we used
+\[
+ \sum_{uh\le3y}\tau(h)^{J+1}
+   \le 3y\sum_{h\le3y}\frac{\tau(h)^{J+1}}h
+   \ll_J y L^{2^{J+1}},
+\]
+by partial summation. The sum of \(\tau(t)^J\) over the possible outside tuples is
+\(\ll (X/y)L^{O_{J,m}(1)}\), by the same divisor moment estimate,
+since the multiplicity at \(t\) is at most \(\tau_m(t)\le\tau(t)^m\).
+For the empty outside tuple there is only \(t=1\), and \(X/y\gg1\). There are \(O(L)\) choices
+of \(y\), and \(O_K((1+\lambda)^K)\) choices of \(T\).
+We may thus prescribe a saving \(O(XL^{-2})\) by taking \(P\)
+sufficiently large first, then \(A\) sufficiently large in terms of
+\(P,J,k\), and finally \(B>B_0+1\). This order is legitimate since
+for each fixed \(K\) the number of sets \(T\) is \(L^{o(1)}\).
+The resulting marked sum with \(\Lambda_w\) has its original,
+unsmoothed interval conditions.
+
+\subsection*{Averaging the sieve over one band prime}
+
+Choose one index of \(T\), say its least, and write \(u=u'p\)
+with \(p\) in the chosen band. Fix \(u'\), the outside tuple and
+the full factorization of \(h\). We have to sum
+\(\Lambda_w(u'hp+c)\) over primes \(p\) in an interval \(I\)
+contained in the chosen band. All other weights are independent of
+\(p\). If the interval is nonempty, its upper endpoint \(P_1\)
+satisfies
+\[
+       \exp((\log y)^{1/8})\le P_1\le\frac{3y}{hu'} .
+\]
+Write \(\pi(I)\) for the number of primes in \(I\).
+We claim, uniformly in the quantities just fixed, that for any
+fixed \(E>0\),
+\begin{align}
+ \sum_{p\in I\cap\PP}\Lambda_w(u'hp+c)
+  &=\pi(I)D_{c,w}(h)
+     +O\bigl(e^{-R}\pi(I)D_{c,w}(h)\bigr)
+     +O_{R,E}(P_1L^{-E}).\label{eq:transfer-band-sieve}
+\end{align}
+In particular this estimate imposes no lower bound on the length
+of \(I\).
+
+All primes in the chosen band, and all prime factors of \(u'\),
+exceed \(w\). If \(\ell\le w\) divides both \(h\) and \(c\), the
+left side and \(D_{c,w}(h)\) vanish. The same holds when \(hc\)
+is odd, by the factor at \(2\). In the remaining cases a prime
+\(\ell\le w\) dividing exactly one of \(h,c\) excludes no reduced
+class for \(p\bmod\ell\). Every \(\ell\nmid hc\) excludes precisely
+one reduced class. Accordingly put
+\[
+       g(\ell)=\frac{\one_{\ell\nmid hc}}{\ell-1}
+       \quad(\ell\le w),
+\]
+and extend multiplicatively to squarefree integers composed of
+these primes. Here \(g(2)=0\). For a squarefree modulus \(d\)
+formed from primes with \(g(\ell)>0\), the excluded congruences
+taken together specify a single reduced class modulo \(d\).
+The number of primes in this class in \(I\) is
+\(\pi(I)g(d)+r_d\).
+
+For \(d\le w^R\) the prime Siegel--Walfisz theorem
+\cite[Chapter~5]{IK} at the two endpoints gives
+\[
+               \sum_{d\le w^R}|r_d|\ll_{R,E}P_1L^{-E-2},
+\]
+where only moduli of the indicated kind are used. Indeed the
+logarithm of either endpoint is \(\gg_\delta L^{1/8}\),
+whereas \(w^R=L^{BR}\), and we may choose an arbitrarily large
+fixed logarithmic saving. Including or omitting an endpoint costs
+at most one per modulus. For \(2\le u_0<v_0\le w\), Mertens'
+theorem gives
+\[
+ \prod_{u_0\le\ell<v_0}(1-g(\ell))^{-1}
+ \le \frac{\log v_0}{\log u_0}
+             \left(1+O\left(\frac1{\log u_0}\right)\right)
+\]
+uniformly, since the product is largest when every odd prime
+in the interval contributes. The dimension-one fundamental lemma
+of the sieve \cite{HR}, at level \(w^R\), now counts the surviving
+primes with main term \(\pi(I)\prod_{\ell\le w}(1-g(\ell))\),
+relative error \(O(e^{-R})\) for sufficiently large \(R\), and
+additive error \(O(\sum |r_d|)\). Multiplication by
+\(\prod_{\ell\le w}(1-1/\ell)^{-1}\) gives
+\eqref{eq:transfer-band-sieve}. In this application the constant in
+the relative error is absolute.
+
+For completeness, the endpoint errors can be summed before
+any short intervals are discarded. By \eqref{eq:transfer-coeff}
+their total for one outside tuple and \(y,T\) is at most
+\[
+ \ll_{R,E} \tau(t)^J y L^{j+2-E}
+     \sum_{h\le 3y}\frac{\tau(h)^J}{h}
+     \sum_{u'\le 3y}\frac1{u'}
+ \ll_{R,E}\tau(t)^J y L^{-E+O_{J,k}(1)} .
+\]
+There is no multiplicity in \(u'\), since the bands are disjoint.
+Summing as before and taking \(E\) large makes this \(O_R(XL^{-2})\)
+in total. This choice of \(E\) has no effect on \(B\).
+
+\subsection*{Restoring the original sums}
+
+Since \(D_{c,w}(h)=D_{c,w}(uh)\), the main term in
+\eqref{eq:transfer-band-sieve} restores the sum over the chosen
+prime with the new test \(D_{c,w}(M)\). Reverse the substitutions
+for the coprimalities, the divisor weight and \(F\), with the
+previously estimated error on tuples containing a band prime
+square. Summing \(\rho_T(r)\) restores the marked indicator.
+Adding the unmarked tuples costs \(o(XL^{Q-1})\).
+The relative error in \eqref{eq:transfer-band-sieve} is bounded
+in exactly the same way with absolute values and \(F\) replaced by
+\(1\), because all the other factors are nonnegative. This proves
+\eqref{eq:transfer-step}.
+
+Finally the sum with all factors replaced and \(F=1\) is
+\[
+  \ll_{a,b,k}\sum_{X<n\le2X}\tau(n)^s R_C(n)
+    \ll_{a,b,k,s} XL^{Q-1}
+\]
+for a fixed \(C=C(k)\), by \eqref{eq:transfer-local} and the
+bound \(\tau(n)^k\) for the number of canonical tuples above \(n\).
+Applying \eqref{eq:transfer-step} backwards with \(F=1\) shows
+that every intermediate sum with \(F=1\), divided by \(XL^{Q-1}\),
+has bounded upper limit independently of large \(R\). Summing
+\eqref{eq:transfer-step} over the \(j+1\) replacements, taking
+\(X\to\infty\) first and then \(R\to\infty\), proves the proposition.
+\end{proof}
+
+\section{Removing the restrictions on the factors}\label{sec:global}
+
+Fix $s>1$ and $0<\varepsilon<1$. On $[0,2]$ put
+\[
+ h_\varepsilon(t)=
+ \begin{cases} t^{-1},&t>\varepsilon,\\0,&0\le t\le\varepsilon.\end{cases}
+\]
+The reciprocal logarithm will remove the logarithmic weight in
+$\vartheta(d+a)$. For an ordered tuple of divisors put
+\[
+ H_\varepsilon(d_1,\ldots,d_k)=
+         \prod_{i=1}^k h_\varepsilon(\log d_i/L).
+\]
+All products over an empty index set have value one. The following
+form of the comparison allows repetitions among the divisors.
+
+\begin{proposition}\label{prop:global}
+Let $k\ge0$, $0\le j\le\min(2,k)$, and let $F$ be any bounded
+function of the valuations of $n$ at finitely many fixed primes.
+Define
+\begin{align*}
+ S(X)&=\sum_{X<n\le2X}\tau(n)^{s-k} F(n)\vartheta(n+b)
+       \sum_{\substack{d_1,\ldots,d_k\mid n\\d_i<n\ (1\le i\le j)}}
+           H_\varepsilon(d_1,\ldots,d_k)
+               \prod_{i=1}^j\vartheta(d_i+a),\\
+ S_y(X)&=\sum_{X<n\le2X}\tau(n)^{s-k} F(n)D_{b,y}(n)
+       \sum_{d_1,\ldots,d_k\mid n}
+           H_\varepsilon(d_1,\ldots,d_k)
+               \prod_{i=1}^jD_{a,y}(d_i).
+\end{align*}
+Here each $d_i$ ranges independently over the divisors of $n$.
+Then, with $Q=2^s$,
+\begin{equation}\label{eq:fixedmodel}
+     \lim_{y\to\infty}\limsup_{X\to\infty}
+       \frac{|S(X)-S_y(X)|}{XL^{Q-1}}=0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We may assume $|F|\le1$. First suppose $j=2$ and $d_1=d_2$.
+There are at most $\tau(n)^{k-2}$ choices of the remaining divisors.
+Since $\vartheta(d+a)^2\ll L\vartheta(d+a)$, the absolute
+contribution to $S(X)$ is at most a constant depending on
+$\varepsilon,k$ times
+\[
+ L\sum_{X<n\le2X}\tau(n)^{s-2}\vartheta(n+b)
+      \sum_{\substack{d\mid n,\ d<n\\d>X^\varepsilon}}\vartheta(d+a)
+ \ll X L^{Q/2}.
+\]
+Here we applied Corollary~\ref{cor:full} with just one divisor and
+$\rho=s-2$. This is $o(XL^{Q-1})$ because $Q>2$. This is the only
+collision that needs to be removed. Equalities involving untested
+divisors remain permissible.
+
+For the terms with distinct tested divisors use the canonical
+factorization \eqref{eq:canonical}. Let $0<\delta<2^{-k-1}$.
+Corollary~\ref{cor:full} with $\rho=s-k$ bounds the part where
+any $v_S<X^\delta$ by
+\[
+       O_{\varepsilon,k,s}\bigl(XL^{Q-1}
+                 (\delta+1/L)^{Q/2^k}\bigr).
+\]
+For the sum $S_w(X)$ with $w=L^B$ the same bound holds for all
+tuples meeting this boundary, including those with repeated or
+nonproper divisors. Indeed the product of the $D$-factors is
+$O_{a,b,k}(R_C(n))$ for some $C$, by \eqref{eq:transfer-local}.
+Apply the version of Corollary~\ref{cor:full} with no prime
+conditions. On the remaining tuples every divisor $d_i$ is proper
+because $v_\varnothing>1$. If $d_i=d_l$ with $i\ne l$, their valuations at every prime
+are equal, so every set $S_h$ in the construction of
+\eqref{eq:canonical} contains either both indices or neither.
+This would force $v_{\{i\}}=1$, which is excluded on the interior.
+Thus the $d_i$ are distinct.
+
+On $(\varepsilon,2]$ approximate $1/t$ uniformly to within $\eta$
+by a step function on a finite partition into intervals. Set the
+approximant equal to zero on $[0,\varepsilon]$. For $0<\eta<1$
+the error in the product of the $k$ factors is $O_{k,\varepsilon}(\eta)$
+and is supported on tuples with every $d_i>X^\varepsilon$.
+The preceding bounds without the boundary restriction show that
+the cost in either sum is $O_{k,s,\varepsilon}(\eta XL^{Q-1})$.
+Proposition~\ref{prop:transfer} applies to each product of interval
+indicators. We choose $B$ sufficiently large for that proposition.
+Consequently
+\begin{equation}\label{eq:bounddelta}
+ \limsup_{X\to\infty}\frac{|S(X)-S_w(X)|}{XL^{Q-1}}
+       \ll_{k,s,\varepsilon}\delta^{Q/2^k}+\eta .
+\end{equation}
+The constants on the right come entirely from the upper bounds and
+are independent of $B,\delta,\eta$.
+
+We finally compare the cutoffs $w$ and $y$, where $y$ is fixed
+and exceeds $2+|ab|$. Eventually $w\ge y$. For $p>y$ with
+$p\nmid n$, each additional local factor is $1-1/(p-1)^2$.
+For $p\mid n$ it is $1+O(1/p)$. By telescoping the products one
+prime at a time and using \eqref{eq:transfer-local} on each partial
+product, their difference is bounded by
+\[
+       \ll R_C(n)\left(\frac1y+
+                   \sum_{\substack{p\mid n\\p>y}}\frac1p\right).
+\]
+This argument does not require division by any factor at a small
+prime. Summing over the divisors costs at most
+$\varepsilon^{-k}\tau(n)^k$. For the terms with $p\mid n$ write
+$n=pm$ and use $\tau(pm)^s\le Q\tau(m)^s$ and
+$R_C(pm)\le (1+C/p)R_C(m)$. We obtain
+\begin{align*}
+ \sum_{n\le2X}\tau(n)^s R_C(n)
+        \sum_{\substack{p\mid n\\p>y}}\frac1p
+ &\ll \sum_{y<p\le2X}\frac1p
+           \sum_{m\le 2X/p}\tau(m)^sR_C(m)\\
+ &\ll XL^{Q-1}\sum_{p>y}\frac1{p^2}
+ \ll \frac{XL^{Q-1}}{y}.
+\end{align*}
+The term $1/y$ satisfies the same bound by the ordinary divisor
+moment estimate used in Section~\ref{sec:transfer}. Combining this
+with \eqref{eq:bounddelta} gives an upper bound
+$O_{k,s,\varepsilon}(\delta^{Q/2^k}+\eta+1/y)$ for the inner upper
+limit in \eqref{eq:fixedmodel}. The auxiliary $B$ has disappeared.
+Taking $\delta,\eta$ arbitrarily small and then $y\to\infty$ proves
+the assertion.
+\end{proof}
+
+\section{The distribution of the logarithms of divisors}\label{sec:law}
+
+We shall need the joint distribution of several divisors chosen from
+the same integer. The dependence between their sizes persists in the
+limit. It is convenient to describe it by a single random partition
+of the unit interval.
+
+Let $s>1$, put $Q=2^s$, and write
+\[
+ H_p=\sum_{e=0}^{\infty}\frac{(e+1)^s}{p^e},
+ \qquad
+ A_s=\frac{1}{\Gamma(Q)}\prod_{p\in\PP}
+       \left(1-\frac1p\right)^Q H_p .
+\]
+The product converges to a positive number, since
+$H_p=1+Q/p+O_s(p^{-2})$. Recall that $U_1,U_2,\ldots$ are independent
+$\operatorname{Beta}(1,Q)$ variables, with density
+$Q(1-u)^{Q-1}$ on $0<u<1$. Put
+\[
+ P_j=U_j\prod_{h<j}(1-U_h),\qquad P=(P_j)_{j\ge1}.
+\]
+The sum of the $P_j$ is one almost surely. Indeed, the part remaining
+after $m$ steps is $\prod_{j\le m}(1-U_j)$, which decreases to zero
+almost surely since its expectation is $(Q/(Q+1))^m$.
+Independently of $P$, take independent Bernoulli variables $B_j$ of
+parameter $1/2$, and put
+\[
+ Z=\sum_{j\ge1}B_jP_j .
+\]
+For a given $P$, let $Z_1,\ldots,Z_k$ be independent copies of $Z$
+obtained by using a fresh sequence of Bernoulli variables for each copy.
+
+For each prime $p$ take an integer-valued random variable $E_p$ with
+\[
+ \Pr(E_p=e)=\frac{(e+1)^s}{p^e H_p},\qquad e=0,1,\ldots .
+\]
+Take these variables independently over the primes. Given the $E_p$,
+let $E_{p,i}$, $1\le i\le k$, be independent over all $p$ and $i$,
+each uniform on $\{0,\ldots,E_p\}$. This whole collection of
+valuations is independent of the partition and the Bernoulli variables.
+
+\begin{lemma}\label{lem:law}
+Let $k\ge0$ be fixed, let $L=\log X$, and for each $n$ choose
+$d_1,\ldots,d_k$ independently and uniformly from the positive
+divisors of $n$. Write $\mathbb E_n$ for expectation over these
+choices. For any fixed finite set $\mathcal P$ of primes, put
+\[
+ \mathcal V=\bigl(v_p(n),v_p(d_1),\ldots,v_p(d_k)\bigr)_{p\in\mathcal P},
+ \qquad
+ \mathcal E=\bigl(E_p,E_{p,1},\ldots,E_{p,k}\bigr)_{p\in\mathcal P}.
+\]
+If $F$ is continuous on $[0,2]^k$ and $G$ is any bounded function
+of the indicated valuations, then
+\begin{align*}
+ &\lim_{X\to\infty}\frac{1}{X L^{Q-1}}
+ \sum_{X<n\le2X}\tau(n)^s
+ \mathbb E_n\left[
+ F\left(\frac{\log d_1}{L},\ldots,\frac{\log d_k}{L}\right)
+ G(\mathcal V)\right] \\
+ &\hspace{35mm}= A_s\,\mathbb E F(Z_1,\ldots,Z_k)\,
+                         \mathbb E G(\mathcal E).
+\end{align*}
+The assertion for $k=0$ is read with $F$ constant.
+Equivalently, if $(T_S)_{S\subseteq[k]}$ has the Dirichlet
+distribution with all $2^k$ parameters equal to $Q/2^k$, then
+\[
+ (Z_i)_{1\le i\le k}\ \stackrel{\mathrm{law}}{=}\
+ \left(\sum_{S\ni i}T_S\right)_{1\le i\le k}.
+\]
+\end{lemma}
+
+\begin{proof}
+We first give the divisor calculation. Put $z=Q/2^k$ and let $d_z$
+denote the coefficients of $\zeta(w)^z$ in $\Re w>1$. Thus
+$d_z(p^e)=\Gamma(z+e)/(\Gamma(z)e!)$. We use the classical
+Selberg--Delange estimate, in the form of \cite[(1.1)]{GK},
+\begin{equation}\label{eq:law-dz}
+ \sum_{m\le Y}d_z(m)
+ =\frac{Y(\log Y)^{z-1}}{\Gamma(z)}
+   +O_z\bigl(Y(\log Y)^{z-2}\bigr)\qquad (Y\ge 2).
+\end{equation}
+In particular, partial summation gives
+$\sum_{m\le Y}d_z(m)/m\sim (\log Y)^z/\Gamma(z+1)$.
+We shall use both estimates also with $z$ replaced by $Q$.
+
+Consider first unrestricted positive integers $m_S$, one for each
+$S\subseteq[k]$, including the empty set. Give the tuple weight
+$\prod_S d_z(m_S)$ and require $X<\prod_S m_S\le2X$.
+The sum of the weights is
+\[
+ \sum_{X<m\le2X}d_Q(m)\sim\frac{X L^{Q-1}}{\Gamma(Q)},
+\]
+since $2^kz=Q$. After division by this total weight, the vector
+$(\log m_S/L)_S$ converges in distribution to $(T_S)_S$.
+
+To see this, suppose first that $k\ge1$. For $S\ne\varnothing$
+write $t_S=\log m_S/L$, and set
+$t_{\varnothing}=1-\sum_{S\ne\varnothing}t_S$.
+Take a continuous function of the nonempty coordinates supported
+on a compact subset of the region where all $t_S$, including
+$t_{\varnothing}$, are positive. On this support
+\[
+ Y=\frac{X}{\prod_{S\ne\varnothing}m_S}
+   =X^{t_{\varnothing}}\ge X^\eta
+\]
+for some $\eta>0$. It follows from \eqref{eq:law-dz} that, uniformly
+on this support,
+\[
+ \sum_{Y<m_{\varnothing}\le2Y}d_z(m_{\varnothing})
+ =(1+o(1))\frac{Y(Lt_{\varnothing})^{z-1}}{\Gamma(z)} .
+\]
+In each of the remaining coordinates the harmonic sum above gives
+the weak convergence, on bounded intervals, of
+\[
+ L^{-z}\sum_{m\ge1}\frac{d_z(m)}{m}\,
+       \delta_{\log m/L}
+ \quad\text{to}\quad \frac{t^{z-1}}{\Gamma(z)}\,dt ,
+\]
+where $\delta_u$ denotes unit point mass at $u$. Taking the product
+of these measures gives the limiting probability density
+\[
+ \frac{\Gamma(Q)}{\Gamma(z)^{2^k}}
+ \prod_{S\subseteq[k]} t_S^{z-1}
+ \prod_{S\ne\varnothing}dt_S
+\]
+on the open simplex. Its integral is one by the Dirichlet integral.
+Consequently compact subsets of the open simplex capture arbitrarily
+nearly the whole mass, even when $z<1$. Also
+$\log m_{\varnothing}/L=t_{\varnothing}+O(1/L)$.
+This proves the stated convergence for all continuous tests of the
+full vector. For $k=0$ the sole coordinate tends uniformly to one.
+
+We now relate this calculation to the canonical factors $v_S$.
+At a prime $p$ write $e=v_p(n)$ and $f_i=v_p(d_i)$.
+For $1\le h\le e$, the $h$th copy of $p$ is assigned to the set
+\[
+ S_h=\{i\in[k]\colon f_i\ge h\}.
+\]
+Thus the local exponent of $v_S$ is the number of occurrences of
+$S$ in this list. In particular $n=\prod_S v_S$ and
+$d_i=\prod_{S\ni i}v_S$. In the sum of the lemma each ordered
+tuple of divisors receives weight $\tau(n)^{s-k}$. Its local
+generating series, with an indeterminate $x_S$ for each $S$, is
+\[
+ C_p(\mathbf x)=
+ \sum_{e\ge0}(e+1)^{s-k}
+ \sum_{0\le f_1,\ldots,f_k\le e}
+       \prod_{h=1}^{e} x_{S_h}.
+\]
+For now let $G$ be the indicator of prescribed values of all the
+entries of $\mathcal V$, or let $G=1$. In the former case retain
+only the prescribed term at each $p\in\mathcal P$. We continue to
+write $C_p$ for the resulting local series.
+
+At an unrestricted prime the constant term is one and the part of
+degree one is $z\sum_S x_S$. Hence
+\[
+ R_p(\mathbf x)= C_p(\mathbf x)\prod_S(1-x_S)^z
+\]
+has no terms of degree one at such a prime. There are $(e+1)^k$ choices of the $f_i$. Hence the sum of
+the absolute values of the coefficients of degree $e$ in $C_p$ is
+at most $(e+1)^k(e+1)^{s-k}=(e+1)^s$. The binomial series for the remaining factors are
+absolutely convergent in the open unit disc. It follows that for
+any fixed $\sigma>1/2$ the absolute sum of the nonconstant terms
+of $R_p$ at $|x_S|=p^{-\sigma}$ is $O_{s,k,\sigma}(p^{-2\sigma})$
+outside the finite set of prescribed primes. At each prescribed prime
+the absolute sum is finite as well. Accordingly the coefficients
+$g(\mathbf h)$ obtained by multiplying the $R_p$, with the exponent
+of $x_S$ at $p$ interpreted as $v_p(h_S)$, satisfy
+\begin{equation}\label{eq:law-abs}
+ \sum_{\mathbf h}\frac{|g(\mathbf h)|}{(\prod_S h_S)^\sigma}
+ <\infty\qquad(\sigma>1/2).
+\end{equation}
+
+Comparing coefficients in
+$C_p(\mathbf x)=R_p(\mathbf x)\prod_S(1-x_S)^{-z}$
+expresses the sum in the lemma, before normalization, as
+\[
+ \sum_{\mathbf h}g(\mathbf h)
+ \sum_{X/H<\prod_S m_S\le 2X/H}
+ \left(\prod_S d_z(m_S)\right)
+ F\left(\left(\frac{\sum_{S\ni i}\log(h_Sm_S)}{L}\right)_{i=1}^k\right),
+ \qquad H=\prod_S h_S .
+\]
+For fixed $\mathbf h$, replacing $X$ by $X/H$ in the simplex
+calculation changes the logarithmic scale by $O_{\mathbf h}(1)$.
+The terms $\log h_S/L$ tend to zero. After division by $XL^{Q-1}$
+the inner sum thus tends to
+\[
+ \frac{1}{H\Gamma(Q)}
+ \mathbb E F\left(\left(\sum_{S\ni i}T_S\right)_{i=1}^k\right).
+\]
+The normalized inner sum is $O_{s,k}(\|F\|_\infty/H)$ uniformly
+for $H\le 2X$. This follows from $Q>1$ and the estimate
+$\sum_{m\le u}d_Q(m)\ll_Q u(1+\log u)^{Q-1}$ for $u\ge1$.
+For $H>2X$ the sum is empty.
+Dominated convergence now follows from \eqref{eq:law-abs}.
+
+When $G=1$, the remaining factor is
+\[
+ \frac{1}{\Gamma(Q)}\sum_{\mathbf h}\frac{g(\mathbf h)}{H}
+ =\frac{1}{\Gamma(Q)}\prod_p R_p(p^{-1},\ldots,p^{-1})
+ = A_s .
+\]
+Prescribing $e,f_1,\ldots,f_k$ at $p$ multiplies it by
+\[
+ \frac{(e+1)^{s-k}p^{-e}}{H_p}
+ =\Pr(E_p=e)\,(e+1)^{-k}
+ \qquad (0\le f_i\le e),
+\]
+and an inadmissible prescription contributes zero. This gives the
+asserted independence and the full joint mass at each prescribed
+tuple. To pass to any bounded $G$, restrict first to $e\le M$ at
+all prescribed primes. If $\mathcal P$ is empty there is nothing to prove.
+For $F=1$ the normalized mass of the
+discarded tuples tends to
+$A_s\Pr(\max_{p\in\mathcal P}E_p>M)$, by subtracting a finite
+sum from the unrestricted mass. This tends to zero as $M\to\infty$,
+and bounds the limiting truncation error for general $F,G$ after
+multiplication by $\|F\|_\infty\|G\|_\infty$.
+
+It remains to identify the simplex law with the random partition
+in the statement. For each $j$, let $R_j\subseteq[k]$ consist of
+the copies for which the $j$th Bernoulli variable is one. The
+$R_j$ are independent and uniform on the $2^k$ subsets, independently
+of $P$. Put $T'_S=\sum_{j\colon R_j=S}P_j$.
+Deleting the first part of the partition and rescaling gives
+\[
+ T'\ \stackrel{\mathrm{law}}{=}\
+ U_1\mathbf e_{R_1}+(1-U_1)T'',
+\]
+where $\mathbf e_S$ is the coordinate unit vector at $S$ and $T''$
+is an independent copy of $T'$, independent of $U_1,R_1$.
+This equation determines a unique probability law on the simplex.
+Indeed, iterate with the same $U_j,R_j$ for two candidate laws.
+After $m$ steps the distance in the sum norm is bounded by
+$2\prod_{j\le m}(1-U_j)$, which tends to zero almost surely.
+
+For $k\ge1$ let $T$ have the Dirichlet density obtained above.
+For fixed $S$, the vector $U_1\mathbf e_S+(1-U_1)T$, with
+$U_1$ independent of $T$, has the same Dirichlet parameters with
+the parameter at $S$ increased by one. To verify this, normalize
+independent gamma variables of shape $z$ and common rate one by
+their sum. Their proportions have law $T$ and are independent of
+their sum, which has shape $Q$. Adding an independent gamma variable
+of shape one and rate one to the $S$th coordinate before normalization
+gives just the displayed mixture, since its share of the new total
+has the $\operatorname{Beta}(1,Q)$ law. The resulting density relative
+to the original one is $Qt_S/z$. Averaging over $S$ gives density
+one, since $2^kz=Q$ and $\sum_S t_S=1$. The unique law is therefore
+that of $T$. Finally $Z_i=\sum_{S\ni i}T'_S$, which proves the
+identification. For $k=0$ the simplex consists of a single point.
+\end{proof}
+
+\section{Passage to a real moment}\label{sec:finish}
+
+We retain $s>1$, $Q=2^s$ and a fixed $0<\varepsilon<1$. We shall
+apply the preceding distribution theorem after the prime conditions
+have been removed. For a function $f$ of $n$ define the finite measure
+\[
+ \mu_X[f]=\frac1{X L^{Q-1}}\sum_{X<n\le2X}
+                    \vartheta(n+b)\tau(n)^s f(n).
+\]
+It is convenient to leave this measure unnormalized. Define the two
+divisor averages
+\begin{align*}
+ A_X(n)&=\frac1{\tau(n)}\sum_{\substack{d\mid n\\d<n}}
+          h_\varepsilon(\log d/L)\vartheta(d+a),\\
+ B_X(n)&=\frac1{\tau(n)}\sum_{d\mid n}h_\varepsilon(\log d/L).
+\end{align*}
+Uniformly for $d>X^\varepsilon$ the ratio $\log(d+a)/\log d$
+equals $1+O_{a,\varepsilon}(X^{-\varepsilon}/L)$. Hence
+\begin{equation}\label{eq:recover}
+ A_X(n)=\left(1+O_{a,\varepsilon}(X^{-\varepsilon}/L)\right)
+            \frac{L}{\tau(n)}Y(n;\varepsilon).
+\end{equation}
+The second average is at most $1/\varepsilon$. In the notation
+of Section~\ref{sec:law} its limiting counterpart is
+\[
+               T_\varepsilon=\EE[h_\varepsilon(Z)\mid P].
+\]
+
+\subsection*{The local factors}
+
+For a nonnegative integer $e$ the factor of $D_{c,y}(n)$ at a prime
+$p\le y$ with $v_p(n)=e$ is
+\[
+ u_{c,p}(e)=\left(1-\frac1p\right)^{-1}
+ \begin{cases}
+  \rho_c(p),&e=0,\\
+  \one_{p\nmid c},& e\ge1.
+ \end{cases}
+\]
+In a uniformly chosen divisor of $n$ the exponent of $p$ is uniform
+between $0$ and $e$. Thus the mean of this local factor for a divisor,
+with shift $a$, is
+\begin{equation}\label{eq:gp}
+ g_p(e)=\frac1{e+1}\sum_{f=0}^e u_{a,p}(f)
+ =\left(1-\frac1p\right)^{-1}
+     \frac{\rho_a(p)+e\one_{p\nmid a}}{e+1}.
+\end{equation}
+Write $E=(E_p)_p$ for the independent valuations in
+Lemma~\ref{lem:law}, and put
+\[
+ V_y(E)=\prod_{p\le y}u_{b,p}(E_p),\qquad
+ G_y(E)=\prod_{p\le y}g_p(E_p).
+\]
+We use $G_y(n)$ for the same product at the actual valuations of $n$.
+For a function $F$ of finitely many valuations we shall use the same
+convention for $F(E)$ and $F(n)$.
+
+Both products have limits, denoted by $V$ and $G$, almost surely
+and in every positive moment. To prove this, observe that for
+$p\nmid ab$ and $E_p=0$ both factors equal $1-1/(p-1)^2$.
+For $p\nmid ab$ and $E_p\ge1$ the factors differ from one by
+$O(1/p)$. Since $\Pr(E_p>0)=O_s(1/p)$, the sum
+$\sum_{p:E_p>0}1/p$ is finite almost surely by taking expectations.
+This proves convergence, with the convention that a zero factor
+makes the product zero. Moreover, all the partial products are
+bounded by a fixed multiple of $\prod_{p:E_p>0}(1+2/p)$.
+For each $t>0$ independence gives
+\[
+ \EE\prod_{p:E_p>0}(1+2/p)^t
+ =\prod_p\left(1+\Pr(E_p>0)((1+2/p)^t-1)\right)<\infty.
+\]
+The assertion about moments follows by dominated convergence.
+
+\begin{proposition}\label{prop:mixed}
+For every fixed integer $k\ge0$, $0\le j\le\min(k,2)$, and every
+bounded function $F$ of finitely many valuations, one has
+\begin{equation}\label{eq:mixed}
+ \lim_{X\to\infty}\mu_X[F(n)A_X^j B_X^{k-j}]
+       =A_s\,\EE[T_\varepsilon^k]\,\EE[F(E)VG^j].
+\end{equation}
+Zeroth powers in this formula are one.
+\end{proposition}
+
+\begin{proof}
+On expanding the divisor sums, the expression on the left before
+taking the limit is precisely $S(X)/(XL^{Q-1})$ in
+Proposition~\ref{prop:global}. That proposition permits us to use
+$S_y(X)$ instead, provided we take the limit in $X$ for fixed $y$
+and then let $y\to\infty$.
+
+For fixed $y$, the arithmetic factors belong to the finite set of
+valuations in Lemma~\ref{lem:law}, enlarged to include those in $F$.
+The weight $\tau(n)^{s-k}$ amounts to giving $n$ weight $\tau(n)^s$
+and choosing its $k$ divisors independently and uniformly.
+The test $\prod_i h_\varepsilon(t_i)$ is bounded. Its discontinuities
+lie on hyperplanes $t_i=\varepsilon$ of limiting probability zero.
+Indeed the one-coordinate law in Lemma~\ref{lem:law} is
+$\operatorname{Beta}(Q/2,Q/2)$, which has a density. For instance,
+one can replace $h_\varepsilon$ by a continuous function agreeing
+with it outside an interval of width $2\eta$ about $\varepsilon$.
+The error is bounded by a constant times the mass of the union of
+the corresponding strips, which tends to zero as $\eta\downarrow0$.
+Thus the lemma applies to this test.
+
+Conditionally on $P$, the logarithmic coordinates are independent,
+so their product test has conditional expectation $T_\varepsilon^k$.
+Conditionally on the $E_p$, each tested divisor contributes
+$G_y(E)$ by \eqref{eq:gp}, independently of the other choices.
+The factor for $n+b$ is $V_y(E)$. The logarithmic coordinates
+are independent of this entire finite collection of valuations
+in the limit. We have therefore proved
+\[
+ \lim_{X\to\infty}\frac{S_y(X)}{XL^{Q-1}}
+  = A_s\,\EE[T_\varepsilon^k]\,
+                      \EE[F(E)V_y(E)G_y(E)^j].
+\]
+The domination established above permits $y\to\infty$, proving
+\eqref{eq:mixed}.
+\end{proof}
+
+\subsection*{Mean-square approximation and uniform integrability}
+
+With $k=0$ and $F=1$, \eqref{eq:mixed} gives
+$\mu_X[1]\to A_s\EE V$. For fixed $y$ apply the same formula with
+$k=2$ and $(j,F)=(2,1),(1,G_y),(0,G_y^2)$. Combining the three
+limits yields
+\begin{equation}\label{eq:mean-square}
+ \lim_{X\to\infty}\mu_X[(A_X-G_y(n)B_X)^2]
+     = A_s\,\EE[T_\varepsilon^2]\,\EE[V(G-G_y(E))^2].
+\end{equation}
+The right side tends to zero as $y\to\infty$. In particular, the
+prime conditions have been eliminated from the divisor average at
+a cost that can be made arbitrarily small in mean square.
+
+To pass to a real power, we first determine the limit against a
+bounded Lipschitz function $\phi$ on $[0,\infty)$. For fixed $y$,
+both $G_y(n)B_X$ and $G_y(E)T_\varepsilon$ lie in
+\[
+ \left[0,\ \varepsilon^{-1}
+              \prod_{p\le y}(1-1/p)^{-1}\right].
+\]
+For every nonnegative integer $k$ the limit for the $k$th power
+of $G_y(n)B_X$ is given by \eqref{eq:mixed} with $j=0$ and
+$F=G_y^k$. By polynomial approximation on the displayed compact
+interval and boundedness of $\mu_X[1]$, it follows that
+\[
+   \lim_{X\to\infty}\mu_X[\phi(G_y(n)B_X)]
+    = A_s\,\EE[V\phi(G_y(E)T_\varepsilon)].
+\]
+The expectations here and below are over the independent partition
+and valuations together. On the other hand, Cauchy's inequality gives
+\[
+ |\mu_X[\phi(A_X)-\phi(G_y(n)B_X)]|
+ \le \operatorname{Lip}(\phi)\,
+        \mu_X[1]^{1/2}\mu_X[(A_X-G_y(n)B_X)^2]^{1/2}.
+\]
+Taking the upper limit in $X$ and then letting $y\to\infty$ in
+\eqref{eq:mean-square} proves
+\begin{equation}\label{eq:weak}
+       \lim_{X\to\infty}\mu_X[\phi(A_X)]
+          = A_s\,\EE[V\phi(GT_\varepsilon)].
+\end{equation}
+
+There is a further estimate needed here, since $x^s$ is unbounded.
+Take $m=\lfloor s\rfloor+1$, so $s<m\le s+1$. By
+\eqref{eq:recover} and \eqref{eq:UI},
+\begin{align*}
+ \mu_X[A_X^m]
+ &\ll_{a,\varepsilon,m} L^{m-Q+1}
+           \big\langle \tau(n)^{s-m}Y(n;\varepsilon)^m\big\rangle_X\\
+ &\ll_{a,b,s,\varepsilon}1.
+\end{align*}
+For $R\ge1$, the contribution of $A_X>R$ to $\mu_X[A_X^s]$
+is at most $R^{s-m}\mu_X[A_X^m]$. We can therefore apply
+\eqref{eq:weak} to the bounded Lipschitz function
+$\phi(x)=\min(x^s,R^s)$ and let $R\to\infty$. Independence of
+the valuations and the partition gives
+\begin{equation}\label{eq:real}
+       \lim_{X\to\infty}\mu_X[A_X^s]
+       = A_s\,\EE[VG^s]\,\EE[T_\varepsilon^s].
+\end{equation}
+For clarity, the arbitrarily high powers used in polynomial
+approximation involved only $B_X$ and finitely many local factors.
+The asymptotic calculation for $A_X$ used powers at most two.
+The higher power of $A_X$ used for truncation required only an
+upper bound.
+
+\subsection*{Evaluation of the arithmetic factor}
+
+The distribution of $E_p$ gives
+\begin{align*}
+ H_p\EE[u_{b,p}(E_p)g_p(E_p)^s]
+ &=\left(1-\frac1p\right)^{-s-1}
+ \left\{\rho_b(p)\rho_a(p)^s\right.\\[-2pt]
+ &\hspace{18mm}\left.{}
+   +\one_{p\nmid b}\sum_{e\ge1}
+       \frac{(\rho_a(p)+e\one_{p\nmid a})^s}{p^e}\right\}.
+\end{align*}
+Indeed the factor $(e+1)^s$ in the probability cancels the
+denominator $(e+1)^s$ in \eqref{eq:gp}. Multiply over $p$, including
+the factors $(1-1/p)^Q$ in $A_s$. By the convergence already proved,
+\begin{equation}\label{eq:arithmetic}
+             A_s\EE[VG^s]=\frac{\mathfrak S_s(a,b)}{\Gamma(Q)} .
+\end{equation}
+No division by a local density has been used. This is relevant
+when a density at $2$ vanishes for some valuations.
+
+\subsection*{Completion of the proof of Theorem~\ref{thm:main}}
+
+Since $\log(n+b)=L+O_b(1)$ on our interval for large $X$,
+\eqref{eq:recover} gives
+\[
+ \mu_X[A_X^s]=
+ (1+O_{a,b,s,\varepsilon}(1/L))L^{-\beta}
+               \langle Y(n;\varepsilon)^s\rangle_X,
+       \qquad \beta=Q-1-s .
+\]
+Consequently \eqref{eq:real} and \eqref{eq:arithmetic} imply
+\begin{equation}\label{eq:cutoff}
+ \lim_{X\to\infty}L^{-\beta}\langle Y(n;\varepsilon)^s\rangle_X
+     =\frac{\mathfrak S_s(a,b)}{\Gamma(Q)}
+                  \EE[T_\varepsilon^s] .
+\end{equation}
+As $\varepsilon\downarrow0$, the random variables $T_\varepsilon$
+increase almost surely to $\EE[Z^{-1}\mid P]$, by conditional
+monotone convergence and $\Pr(Z=0)=0$. The left side of
+\eqref{eq:cutoff} is bounded independently of $\varepsilon$
+by \eqref{eq:all-upper}. Since $\mathfrak S_s(a,b)>0$, monotone
+convergence proves that $\mathfrak I_s$ in \eqref{eq:I} is finite.
+It is positive since $0<Z\le1$ almost surely.
+
+By the reverse triangle inequality in $L^s$ and \eqref{eq:large-tail},
+\begin{align*}
+ \limsup_{X\to\infty}
+ L^{-\beta/s}\left|
+ \langle\omega_a^*(n)^s\rangle_X^{1/s}
+       -\langle Y(n;\varepsilon)^s\rangle_X^{1/s}\right|
+ &\ll_s\varepsilon^{\beta/s}.
+\end{align*}
+Letting $\varepsilon\downarrow0$ in \eqref{eq:cutoff} now gives
+\[
+      \langle\omega_a^*(n)^s\rangle_X
+        \sim \mathfrak I_s\mathfrak S_s(a,b)L^\beta\qquad(s>1).
+\]
+
+We finish by passing from dyadic intervals to the cumulative sum.
+For $s\ne1$ put $\alpha=0$ if $s<1$ and $\alpha=\beta$ if $s>1$,
+and write $C_s$ for the corresponding constant in \eqref{eq:main}.
+What we have proved here and in \eqref{eq:less} is
+\[
+ \sum_{\substack{x<n\le2x\\ n+b\in\PP}}\omega_a^*(n)^s
+         \sim C_s x(\log x)^{\alpha-1}.
+\]
+Set $N=X-b$ and sum this formula with $x=N/2^{h+1}$, $h\ge0$,
+as long as $x\ge\sqrt N$. For each fixed $h$, after division by
+$N(\log N)^{\alpha-1}$ the contribution tends to $C_s2^{-h-1}$.
+Over the indicated range it is bounded by $O_s(2^{-h})$, since
+$\log x\asymp\log N$. The remaining $n\le 2\sqrt N$ contribute
+$O_s(\sqrt N(\log N)^{Q-1})$ by $\omega_a^*(n)\le\tau(n)$ and
+the divisor moment estimate. Summing the convergent geometric
+majorant and using $\pi(X)\sim X/\log X$ proves \eqref{eq:main}.
+The first moment was dealt with in Section~\ref{sec:lower}.
+\hfill$\square$
+
+\section{The constants at integral orders}\label{sec:constants}
+
+Let $s=k$ be an integer at least two. For a common partition $P$ take
+the $k$ independent choices of a divisor given $P$ as in
+Lemma~\ref{lem:law}. Applying conditional independence first with
+a cutoff and then monotone convergence, we obtain
+\[
+ \Gamma(2^k)\mathfrak I_k
+     =\EE\left[\prod_{i=1}^k Z_i^{-1}\right].
+\]
+The Dirichlet parameters of the $2^k$ coordinates in that lemma
+are now all one. The constant density on the simplex is
+$\Gamma(2^k)$. Eliminating $t_\varnothing$ cancels the factor
+$\Gamma(2^k)$ and proves \eqref{eq:integerI}.
+
+A second integral is useful for evaluating this constant. There are
+$N=2^k-1$ nonempty sets $S$. On the positive orthant let
+$f(t)=\prod_i(\sum_{S\ni i}t_S)^{-1}$, which is homogeneous of
+degree $-k$. Scaling the simplex by $r$ gives
+\[
+       \int_{\sum t_S\le r} f(t)\,dt=r^{N-k}\mathfrak I_k .
+\]
+Write $\exp(-\sum t_S)=\int_{\sum t_S}^\infty e^{-r}\,dr$
+and use Tonelli's theorem. We get
+\[
+ \int_{\mathbb R_+^N}e^{-\sum t_S}f(t)\,dt
+          =\Gamma(N-k+1)\mathfrak I_k .
+\]
+On representing each reciprocal in $f$ by
+$1/x=\int_0^\infty e^{-ux}\,du$, integration in the $t_S$
+gives
+\begin{equation}\label{eq:laplace}
+ (2^k-k-1)!\,\mathfrak I_k
+  =\int_{\mathbb R_+^k}
+       \prod_{S\ne\varnothing}
+           \left(1+\sum_{i\in S}u_i\right)^{-1}
+                     \,du_1\cdots du_k .
+\end{equation}
+For $k=2$ integration in $y$ by partial fractions gives
+\begin{align*}
+ \mathfrak I_2
+  &=\int_0^\infty\!\!\int_0^\infty
+       \frac{dx\,dy}{(1+x)(1+y)(1+x+y)}
+   =\int_0^\infty\frac{\log(1+x)}{x(1+x)}\,dx\\
+  &=\int_0^1\frac{-\log t}{1-t}\,dt
+   =\sum_{m=1}^\infty\frac1{m^2}=\frac{\pi^2}{6}.
+\end{align*}
+In the third integral we substituted $t=(1+x)^{-1}$, and the
+series follows by integrating the nonnegative geometric expansion.
+
+For the arithmetic factor take $s=2$ in \eqref{eq:singular}. When
+$p\nmid ab$, put $\rho=(p-2)/(p-1)$. The expression in braces is
+\[
+  \rho^3+\frac{\rho^2}{p-1}+
+               \frac{2\rho p}{(p-1)^2}+
+               \frac{p(p+1)}{(p-1)^3}
+  =1+\frac1{p-1}+\frac4{(p-1)^2}.
+\]
+Multiplication by $1-1/p$ gives $1+4/(p(p-1))$. If $p\mid a$
+the braces equal one, whether or not $p\mid b$. If $p\mid b$
+and $p\nmid a$ they equal $(p-2)^2/(p-1)^2$.
+These are exactly the three factors in \eqref{eq:C2}.
+For example, replacing $(a,b)=(1,1)$ by $(1,3)$ changes only the
+factor at $3$, from $5/3$ to $1/6$. Thus the leading constant for the second
+moment is divided by ten. In particular a single comparison
+sum independent of $b$ cannot be asymptotic to both moments.
+
+\section{The sum of reciprocal totients}\label{sec:lcm}
+
+We prove Theorem~\ref{thm:lcm}. Throughout this section $k\ge2$
+is an integer, $Q=2^k$, $\beta=Q-k-1>0$ and
+$C_k=\mathfrak I_k\mathfrak S_k(a,b)$. Put
+\[
+              D(n)=\lim_{w\to\infty}D_{b,w}(n).
+\]
+The product converges for every $n$, since all primes outside the
+divisors of $nb$ contribute factors $1-1/(p-1)^2$. In particular
+$0\le D(n)\ll_b R_2(n)$.
+
+\begin{lemma}\label{lem:outer}
+For the limiting weight just defined we have
+\[
+       \sum_{n\le X}D(n)\omega_a^*(n)^k
+             \sim C_k X(\log X)^\beta .
+\]
+\end{lemma}
+
+\begin{proof}
+We first compare $\vartheta(n+b)$ and $D(n)$ on the interval
+$X<n\le2X$. Fix $\varepsilon>0$ less than one. For either weight
+$W(n)=\vartheta(n+b)$ or $W(n)=D(n)$, the contribution of the
+tuples with exactly $j<k$ distinct divisors in
+$\sum_{X<n\le2X}W(n)Y(n;\varepsilon)^k$ is
+\[
+    \ll_{k,\varepsilon} X L^{2^j-1-j}\qquad (1\le j<k).
+\]
+Indeed there are boundedly many patterns of equality. For each
+pattern apply Corollary~\ref{cor:full} with $j$ distinct divisors,
+$\rho=0$, dividing out the $j$ logarithmic weights. In the second
+case use $D(n)\ll_b R_2(n)$ and omit the outer prime condition.
+Since the exponent $2^j-1-j$ increases strictly for integers $j\ge1$,
+these contributions are $o(XL^\beta)$.
+
+For the remaining tuples, replace the product of the $k$ prime
+indicators by
+\[
+        L^{-k}H_\varepsilon(d_1,\ldots,d_k)
+                   \prod_{i=1}^k\vartheta(d_i+a).
+\]
+Here the divisors are proper and larger than $X^\varepsilon$.
+The relative error on the support is $O_{k,a,\varepsilon}
+(X^{-\varepsilon}/L)$ by the estimate preceding \eqref{eq:recover}.
+The same upper bound with $j=k$ makes the total error $o(XL^\beta)$.
+The tuples with some $v_S<X^\delta$ cost
+$O_{k,\varepsilon}(XL^\beta(\delta+1/L))$ by
+Corollary~\ref{cor:full}, since now $z=1$.
+
+On the interior use the first replacement in the proof of
+Proposition~\ref{prop:transfer} with $s=j=k$ and $F=1$.
+In detail, \eqref{eq:transfer-step} and the uniform upper bound
+for its intermediate sums at the end of that proof give an error
+$o(XL^{Q-1})$ for this replacement alone, by letting $R\to\infty$
+after $X\to\infty$. The primality conditions on all $d_i+a$ are
+left unchanged. Interval indicators suffice by the uniform step
+approximation used in Section~\ref{sec:global}, whose cost after
+division by $L^k$ is $O_{k,\varepsilon}(\eta XL^\beta)$.
+This replaces the outer weight by $D_{b,w}(n)$ for $w=L^B$,
+where we may take $B>2$.
+
+Telescoping the remaining local factors, as in the proof of
+Proposition~\ref{prop:global}, gives for $n\le2X$
+\[
+ |D_{b,w}(n)-D(n)|
+      \ll_b R_2(n)\left(\frac1w+
+                  \sum_{\substack{p\mid n\\p>w}}\frac1p\right)
+      \ll_b R_2(n)\frac{1+L}{w}.
+\]
+Thus Corollary~\ref{cor:full} with $C=2$ makes the error from
+this last change $o(XL^\beta)$. Letting $\eta,\delta$ tend to zero
+after taking the upper limit in $X$ proves
+\begin{equation}\label{eq:outercompare}
+  \sum_{X<n\le2X}(\vartheta(n+b)-D(n))Y(n;\varepsilon)^k
+        =o_\varepsilon(XL^\beta).
+\end{equation}
+
+We justify removing the cutoff also for $D(n)$. In the proof of
+\eqref{eq:falling}, omit the test on $n+b$ and keep $R_2(n)$ in
+Lemma~\ref{lem:box}. We lose $L^{-1}$ from that test and replace
+$L/X$ by $1/X$. Taking $\rho=0$ gives
+\[
+       X^{-1}\sum_{X<n\le2X} D(n)(Y_U(n))_j
+                         \ll U^{2^j-1-j}.
+\]
+Expansion into falling factorials gives the bound $O(U^\beta)$
+for the $k$th power. The sum of $D(n)$ over the interval is $O(X)$
+by the case $j=0$. Consequently the same geometric summation as
+in Corollary~\ref{cor:tails} bounds the $k$-norm of the discarded
+divisors, with measure $D(n)/X$, by $O(1+(\varepsilon L)^{\beta/k})$.
+For measure $\vartheta(n+b)/X$ this was already proved there, since
+$\log(n+b)=L+O_b(1)$.
+
+Take $k$th roots of the two nonnegative sums compared in
+\eqref{eq:outercompare}, normalized by $XL^\beta$. Their difference
+tends to zero for fixed $\varepsilon$, since
+$|u^{1/k}-v^{1/k}|\le |u-v|^{1/k}$ for $u,v\ge0$. The reverse
+triangle inequality and the two bounds just obtained show that
+after restoring all divisors the upper limit of the absolute
+difference is $O(\varepsilon^{\beta/k})$. Let $\varepsilon$ tend
+to zero. The dyadic asymptotic in Section~\ref{sec:finish} now
+gives
+\[
+       \sum_{X<n\le2X}D(n)\omega_a^*(n)^k\sim C_k XL^\beta.
+\]
+Summing dyadically proves the lemma. The initial interval
+$n\le2\sqrt X$ is harmless by $D(n)\ll_b R_2(n)$ and the estimate
+for $\sum_{n\le2\sqrt X}\tau(n)^k R_2(n)$.
+\end{proof}
+
+\subsection*{Extraction of the least common multiple}
+
+Let $h(q)$ be the number of ordered $k$-tuples of positive integers
+$d_i$ with $d_i+a\in\PP$ for every $i$ and $[d_1,\ldots,d_k]=q$.
+Grouping tuples by their least common multiple gives exactly
+\[
+                 \omega_a^*(n)^k=\sum_{q\mid n}h(q).
+\]
+For $\sigma>1$, we therefore have
+\begin{equation}\label{eq:dirichlet-lcm}
+ \frac1{\zeta(\sigma)}
+     \sum_{n\ge1}\frac{D(n)\omega_a^*(n)^k}{n^\sigma}
+ =\sum_{q\ge1}\frac{h(q)}{q^\sigma}
+       \left(\frac1{\zeta(\sigma)}
+                \sum_{m\ge1}\frac{D(qm)}{m^\sigma}\right).
+\end{equation}
+The sums converge by Lemma~\ref{lem:outer}, and the terms are
+nonnegative.
+
+We compute the factor in parentheses uniformly in $q$. With
+probabilities $m^{-\sigma}/\zeta(\sigma)$ the valuations of $m$
+are independent and $p\mid m$ has probability $p^{-\sigma}$.
+This follows by factoring the absolutely convergent series for
+$\zeta(\sigma)$. In computing the expectation of $D(qm)$ we may
+first truncate its product, since the partial products are bounded
+by $O_b(R_2(q)R_2(m))$ and the latter has finite expectation for
+each $q$ and $\sigma>1$. At a prime $p\mid q$ the local factor
+is $p\one_{p\nmid b}/(p-1)$. At $p\nmid q$ its mean is
+\[
+ \frac{\rho_b(p)(1-p^{-\sigma})+\one_{p\nmid b}p^{-\sigma}}{1-1/p}
+ =
+ \begin{cases}
+   (1-p^{-\sigma})/(1-1/p),&p\mid b,\\[2pt]
+   1+(p^{1-\sigma}-1)/(p-1)^2,&p\nmid b .
+ \end{cases}
+\]
+Each tends to one as $\sigma\downarrow1$. Away from the finitely
+many primes dividing $b$, the absolute differences from one are
+dominated by $(p-1)^{-2}$. Thus the sum of the absolute differences
+over all primes tends to zero. This proves convergence to one of
+the product over $p\nmid q$ uniformly in $q$, by bounding the
+absolute difference of the product from one by the exponential of
+this sum minus one. The parenthesis in \eqref{eq:dirichlet-lcm}
+consequently equals
+\[
+          \one_{(q,b)=1}\frac{q}{\varphi(q)}(1+o(1))
+                      \qquad(\sigma\downarrow1)
+\]
+uniformly in $q$.
+
+Put $t=\sigma-1$. By partial summation and Lemma~\ref{lem:outer},
+\[
+ \sum_{n\ge1}\frac{D(n)\omega_a^*(n)^k}{n^{1+t}}
+       \sim C_k\Gamma(\beta+1)t^{-\beta-1}\qquad(t\downarrow0).
+\]
+Indeed the partial summation integral is $(1+t)$ times the integral
+of the summatory function against $x^{-2-t}\,dx$ on $[1,\infty)$.
+The substitution $v=t\log x$ gives the asserted value for its main
+term. On a sufficiently large fixed tail the relative error is
+arbitrarily small, while the integral on the remaining compact
+interval is bounded. Since $\zeta(1+t)\sim1/t$, the uniform estimate
+above and nonnegativity yield
+\begin{equation}\label{eq:tauber}
+     \sum_{\substack{q\ge1\\(q,b)=1}}
+        \frac{h(q)}{\varphi(q)}q^{-t}
+              \sim C_k\Gamma(\beta+1)t^{-\beta}.
+\end{equation}
+
+We give the short Tauberian argument to keep track of the constant.
+For $T>0$ form a measure on $[0,1]$ by placing mass
+\[
+           T^{-\beta}\frac{h(q)}{\varphi(q)}q^{-1/T}
+             \quad\text{at } q^{-1/T}
+             \quad\text{for every }(q,b)=1 .
+\]
+By \eqref{eq:tauber} its $j$th moment tends to
+$C_k\Gamma(\beta+1)/(j+1)^\beta$ for each integer $j\ge0$.
+These are precisely the moments of the image under $v\mapsto e^{-v}$
+of the measure
+\[
+                  C_k\beta v^{\beta-1}e^{-v}\,dv,\qquad v>0.
+\]
+The total masses are bounded, so polynomial approximation gives
+weak convergence. The bounded function equal to $1/x$ for
+$e^{-1}\le x\le1$ and zero otherwise has only one discontinuity,
+of limiting mass zero. Integration against this function gives
+\[
+       T^{-\beta}\sum_{\substack{q\le e^T\\(q,b)=1}}
+              \frac{h(q)}{\varphi(q)}
+            \longrightarrow C_k\beta\int_0^1 v^{\beta-1}\,dv=C_k .
+\]
+This is \eqref{eq:lcm} on taking $T=\log X$.
+
+Finally, the unrestricted sum is the same sum with $b=1$.
+At a prime $p\mid b$ dividing $a$, the braces in
+\eqref{eq:singular} equal one for both shifts $b$ and $1$.
+At a prime $p\mid b$ not dividing $a$, the braces for $b$ are
+$\rho_a(p)^k$, while for $1$ the difference from this value is
+\[
+ \sum_{e\ge1}\frac{(\rho_a(p)+e)^k-\rho_a(p)^k}{p^e}>0 .
+\]
+Every other factor agrees. Positivity of the products now proves
+the last assertion of Theorem~\ref{thm:lcm}.
+\hfill$\square$
+
+\begin{thebibliography}{9}
+
+\bibitem{Fan}
+K.~S. Fan,
+\emph{The shifted prime-divisor function over shifted primes},
+Ramanujan J. \textbf{66} (2025), Paper No.~44, 46 pp.
+\href{https://doi.org/10.1007/s11139-024-01016-z}{doi:10.1007/s11139-024-01016-z}.
+
+\bibitem{FP}
+S. Fan and C. Pomerance,
+\emph{Shifted-prime divisors},
+\href{https://arxiv.org/abs/2401.10427}{arXiv:2401.10427} (2024).
+
+\bibitem{Gab}
+M.~R. Gabdullin,
+\emph{Moments of the shifted prime divisor function},
+\href{https://arxiv.org/abs/2505.24050}{arXiv:2505.24050} (2025).
+
+\bibitem{GK}
+A. Granville and D. Koukoulopoulos,
+\emph{Beyond the LSD method for the partial sums of multiplicative functions},
+\href{https://arxiv.org/abs/1710.01389}{arXiv:1710.01389} (2017).
+
+\bibitem{HR}
+H. Halberstam and H.-E. Richert,
+\emph{Sieve Methods}, London Mathematical Society Monographs, vol.~4,
+Academic Press, London, 1974.
+
+\bibitem{Hughes}
+S.~D. Hughes,
+\emph{Two-point Chowla and multiplicative functions at shifted primes},
+\href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1} (2026),
+especially Theorem~12 and Lemma~14.
+
+\bibitem{IK}
+H. Iwaniec and E. Kowalski,
+\emph{Analytic Number Theory}, American Mathematical Society Colloquium
+Publications, vol.~53, American Mathematical Society, Providence, RI, 2004.
+
+\bibitem{Pollack}
+P. Pollack,
+\emph{Nonnegative multiplicative functions on sifted sets, and the square
+roots of $-1$ modulo shifted primes},
+Glasg. Math. J. \textbf{62} (2020), 187--199.
+\href{https://doi.org/10.1017/S0017089519000041}{doi:10.1017/S0017089519000041}.
+
+\end{thebibliography}
+\end{document}
