@@ -1,12 +1,44 @@
-# Constructing flow lines of the Gaussian free field via mollification
+# [Constructing flow lines of the Gaussian free field via mollification](paper.pdf)
 
-**Yuchen Fan and Zhenfeng Tu** · Lean formalization · December 26, 2026
+**Yuchen Fan and Zhenfeng Tu** · 2026
 
-[Download the Lean project](https://raw.githubusercontent.com/ankiiatsy/math/main/preprints/gff-flow-lines/GFF-Flow-Lines-Lean.zip) · [View the archive on GitHub](GFF-Flow-Lines-Lean.zip) · [Pinned Mathlib revision](https://github.com/leanprover-community/mathlib4/commit/f897ebcf72cd16f89ab4577d0c826cd14afaafc7)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Original source ZIP](ldp_flow_line_updated.zip) · [Full Lean verification from Mathlib](GFF-Flow-Lines-Lean.zip) · [Citation](#citation)
 
-For each fixed initial direction in $(0,\pi)$ and $0<\kappa<4$, the mollified trajectories and their driving functions converge almost surely, locally uniformly in capacity time. The formalization also covers geometric confinement, boundary data that agree near the origin, and stability under smooth interior perturbations.
+## Citation
 
-## Reading the proof
+[Download BibTeX](https://raw.githubusercontent.com/ankiiatsy/math/main/preprints/gff-flow-lines/citation.bib)
+
+```bibtex
+@misc{FanTu:GFFFlowLines2026,
+  author = {Fan, Yuchen and Tu, Zhenfeng},
+  title = {{Constructing flow lines of the Gaussian free field via mollification}},
+  howpublished = {Preprint, \href{https://github.com/ankiiatsy/math/blob/main/preprints/gff-flow-lines/paper.pdf}{FanTu:GFFFlowLines2026}},
+  year = {2026}
+}
+```
+
+The link in `howpublished` uses the LaTeX package `hyperref`.
+
+## Statement
+
+Let $0<\kappa<4$ and let $h$ be a Gaussian free field on the upper half-plane with the boundary values in Section 1.2 of the [paper](paper.pdf). Fix an initial direction $\theta\in(0,\pi)$. Let $\eta^\varepsilon$ be the trajectory of the mollified field and $\eta$ the imaginary geometry flow line of angle $\theta-\pi/2$. Write $U^\varepsilon$ and $U$ for their Loewner driving functions.
+
+**Theorem 2.** Almost surely, the smooth trajectories are proper simple chords of infinite capacity for every $\varepsilon>0$, and for every finite $T$,
+
+$$
+\lim_{\varepsilon\downarrow0}\left(
+\sup_{0\le t\le T}|\eta^\varepsilon(t)-\eta(t)|
++\sup_{0\le t\le T}|U^\varepsilon_t-U_t|
+\right)=0.
+$$
+
+The paper also proves geometric confinement, convergence for a class of boundary data that agree near the origin, and stability under small smooth perturbations supported in a fixed compact subset of the upper half-plane.
+
+To compile the manuscript, keep [Backtracking-Inner.pdf](Backtracking-Inner.pdf) beside [paper.tex](paper.tex), or extract the [original source ZIP](ldp_flow_line_updated.zip) and compile `main.tex`.
+
+## Lean verification
+
+[Download the complete project](https://github.com/ankiiatsy/math/raw/refs/heads/main/preprints/gff-flow-lines/GFF-Flow-Lines-Lean.zip). It uses Lean 4.24.0 and [Mathlib at commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`](https://github.com/leanprover-community/mathlib4/commit/f897ebcf72cd16f89ab4577d0c826cd14afaafc7).
 
 The archive contains the source, build configuration and verification records. Start with `RevisedResults.lean` and the theorem `Chordal.AllRadii.Stability.Angles.revised_results`.
 
@@ -21,11 +53,10 @@ The archive contains the source, build configuration and verification records. S
 
 `DRAFT-GUIDE.md` relates the manuscript to the formal statements. Some intermediate estimates are proved by a different route. See `verification/Statements.txt` for the exact hypotheses and conclusions.
 
-## Reproducing the checks
+With elan and Git installed, run the following commands in the extracted directory containing `lakefile.toml`.
 
-Extract the ZIP and run the following commands from the directory containing `lakefile.toml`. The project pins Lean 4.24.0 and uses Mathlib as its only direct Lake dependency.
-
-```sh
+```bash
+sha256sum -c SHA256SUMS
 lake exe cache get
 lake build
 lake env lean -j2 -s131072 --run verification/CheckKernel.lean
@@ -37,7 +68,7 @@ The recorded build covers 788 proof modules. Independent kernel replay checked a
 
 The archive includes `ACKNOWLEDGEMENTS.md`, `THIRD-PARTY.md`, `UPSTREAM.tsv` and the corresponding license notices. These document the contributions of Leonardo Bonanno and collaborators, Rémy Degenne, David Ledvinka, Raphael Coelho, R. Kirov and the Lean and Mathlib communities.
 
-**Archive SHA-256**
+**Lean archive SHA-256**
 
 ```text
 8b5b396f99c0e2253cfe5fb7042bab8f82b367570e922f3888e847b75631f770
